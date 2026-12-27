@@ -59,7 +59,7 @@
     animateStationStrokes(station, active);
   }
 
-  // DESKTOP (>= 900px) — pre-sampled LUT + GPU translate3d dot + true scrubbed GSAP tween
+  // DESKTOP (>= 900px) — pre-sampled LUT + GPU translate3d dot + live solid coral trail
   mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
     var main = document.getElementById('main');
     var overlay = document.getElementById('journey-overlay');
@@ -111,6 +111,7 @@
     var dotVisible = false;
     var scrubTween = null;
     var proxy = { p: 0 };
+    var trail = null;
 
     function measurePath() {
       var mainRect = main.getBoundingClientRect();
@@ -146,30 +147,24 @@
       startY = sy;
       endY = s3y;
 
-      var marginX = Math.max(22, mainRect.width > 1280 ? (mainRect.width - 1200) / 2 - 22 : 22);
+      var taglineEl = heroSection.querySelector('.hero-tagline');
+      var contentLeft = taglineEl
+        ? taglineEl.getBoundingClientRect().left - mainRect.left
+        : (mainRect.width > 1280 ? (mainRect.width - 1200) / 2 : 32);
+      var marginX = Math.max(12, contentLeft - 24);
       var workTop = workEl.getBoundingClientRect().top - mainRect.top + 30;
       var benefitsTop = benefitsEl.getBoundingClientRect().top - mainRect.top + 28;
       var curveStartY = Math.max(benefitsTop - 40, workTop + 120);
       var c1Y = curveStartY + (s1y - curveStartY) * 0.55;
       var c2Y = curveStartY + (s1y - curveStartY) * 0.45;
 
+      var exitY = sy + 14;
+      var c1X = marginX + (sx - marginX) * 0.45;
       var d =
-        'M ' +
-        sx.toFixed(1) +
-        ' ' +
-        sy.toFixed(1) +
-        ' C ' +
-        sx.toFixed(1) +
-        ' ' +
-        (sy + 140).toFixed(1) +
-        ', ' +
-        marginX.toFixed(1) +
-        ' ' +
-        (workTop - 80).toFixed(1) +
-        ', ' +
-        marginX.toFixed(1) +
-        ' ' +
-        workTop.toFixed(1) +
+        'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) +
+        ' C ' + c1X.toFixed(1) + ' ' + (sy + 2).toFixed(1) +
+        ', ' + marginX.toFixed(1) + ' ' + (sy + 4).toFixed(1) +
+        ', ' + marginX.toFixed(1) + ' ' + exitY.toFixed(1) +
         ' L ' +
         marginX.toFixed(1) +
         ' ' +
@@ -196,6 +191,14 @@
         s3y.toFixed(1);
 
       railPath.setAttribute('d', d);
+      if (!trail) {
+        trail = railPath.cloneNode(false);
+        trail.removeAttribute('id');
+        trail.removeAttribute('stroke-dasharray');
+        trail.setAttribute('stroke', 'rgba(255, 107, 74, 0.8)');
+        overlay.appendChild(trail);
+      }
+      trail.setAttribute('d', d);
       totalLen = railPath.getTotalLength();
 
       // Pre-sample monotonic-Y lookup table once (zero getPointAtLength calls during scroll)
@@ -235,6 +238,7 @@
       var dy = b.y - a.y;
       var t = dy > 0.0001 ? Math.max(0, Math.min(1, (targetY - a.y) / dy)) : 0;
       return {
+        len: ((lo + t) / SAMPLES) * totalLen,
         x: a.x + (b.x - a.x) * t,
         y: a.y + (b.y - a.y) * t,
       };
@@ -281,6 +285,7 @@
           delete heroDot.dataset.journeyActive;
           travelDot.style.opacity = '0';
           railPath.style.opacity = '0';
+          if (trail) trail.style.opacity = '0';
           heroDot.style.opacity = '';
           if (heroGhost) heroGhost.classList.remove('is-visible');
         }
@@ -295,10 +300,13 @@
         travelDot.style.opacity = '1';
       }
 
-      var railOp = Math.min(0.55, (p - 0.006) * 3.5);
+      var railOp = Math.min(1, (p - 0.006) * 6);
       railPath.style.opacity = railOp.toFixed(3);
 
       var pt = sampleByProgress(p);
+      trail.style.opacity = '1';
+      trail.style.strokeDasharray = totalLen + ' ' + totalLen;
+      trail.style.strokeDashoffset = String(totalLen - pt.len);
       var shrinkT = Math.max(0, Math.min(1, (pt.y - startY) / 220));
       var baseScale = startScale + (endScale - startScale) * shrinkT;
       var finalScale = baseScale * pulseScale;
@@ -388,6 +396,8 @@
       if (heroGhost) heroGhost.classList.remove('is-visible');
       travelDot.style.opacity = '0';
       railPath.style.opacity = '0';
+      if (trail) trail.remove();
+      trail = null;
       if (railLineDesktop) {
         railLineDesktop.style.bottom = '';
         railLineDesktop.style.height = '';
@@ -415,15 +425,25 @@
 
     function measureMobile() {
       var wrapRect = railWrap.getBoundingClientRect();
-      var m1Center = m1.getBoundingClientRect().top + m1.getBoundingClientRect().height / 2 - wrapRect.top;
-      var m2Center = m2.getBoundingClientRect().top + m2.getBoundingClientRect().height / 2 - wrapRect.top;
-      var m3Center = m3.getBoundingClientRect().top + m3.getBoundingClientRect().height / 2 - wrapRect.top;
-      maxTravel = Math.max(0, m3Center - m1Center);
-      m2Trigger = maxTravel > 0 ? Math.max(0, Math.min(1, (m2Center - m1Center) / maxTravel)) : 0.5;
+      var m1Rect = m1.getBoundingClientRect();
+      var m2Rect = m2.getBoundingClientRect();
+      var m3Rect = m3.getBoundingClientRect();
+
+      var m1CenterY = m1Rect.top + m1Rect.height / 2 - wrapRect.top;
+      var m2CenterY = m2Rect.top + m2Rect.height / 2 - wrapRect.top;
+      var m3CenterY = m3Rect.top + m3Rect.height / 2 - wrapRect.top;
+      var m1CenterX = m1Rect.left + m1Rect.width / 2 - wrapRect.left;
+
+      maxTravel = Math.max(0, m3CenterY - m1CenterY);
+      m2Trigger = maxTravel > 0 ? Math.max(0, Math.min(1, (m2CenterY - m1CenterY) / maxTravel)) : 0.5;
       if (railLine) {
+        railLine.style.left = (m1CenterX - 1).toFixed(2) + 'px';
+        railLine.style.top = m1CenterY.toFixed(2) + 'px';
         railLine.style.bottom = 'auto';
-        railLine.style.height = Math.round(maxTravel + 2) + 'px';
+        railLine.style.height = maxTravel.toFixed(2) + 'px';
       }
+      mobileDot.style.left = (m1CenterX - 9).toFixed(2) + 'px';
+      mobileDot.style.top = (m1CenterY - 9).toFixed(2) + 'px';
     }
 
     function updateMobileDot() {
@@ -483,8 +503,10 @@
     return function () {
       stTween.kill();
       if (pulseTween) pulseTween.kill();
-      gsap.set(mobileDot, { clearProps: 'transform' });
+      gsap.set(mobileDot, { clearProps: 'transform,left,top' });
       if (railLine) {
+        railLine.style.left = '';
+        railLine.style.top = '';
         railLine.style.bottom = '';
         railLine.style.height = '';
       }

@@ -2,7 +2,6 @@
 
 /* Initial hidden states apply ONLY when JS loaded GSAP + ScrollTrigger */
 .js.motion-ready .hero-sub,
-.js.motion-ready .hero-bn,
 .js.motion-ready .hero-tagline {
   opacity: 0;
   transform: translateY(16px);
@@ -44,20 +43,20 @@
   }
 }
 
+/* Hero dot ghost ring when travelling dot leaves bowl 2 */
+.hero-dot-ghost {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.hero-dot-ghost.is-visible {
+  opacity: 0.45;
+}
+
 /* Ensure WhatsApp CTAs are ALWAYS visible and clickable from t=0 */
 .btn-wa-primary {
   opacity: 1 !important;
   visibility: visible !important;
-}
-
-/* Hero dot hollow ring (visible only when travelling dot leaves bowl 2 on desktop) */
-.hero-dot-ghost {
-  opacity: 0;
-  transition: opacity 260ms ease;
-}
-
-.hero-dot-ghost.is-visible {
-  opacity: 1;
 }
 
 /* Global reduced motion override */
@@ -75,7 +74,6 @@
   }
 
   .js.motion-ready .hero-sub,
-  .js.motion-ready .hero-bn,
   .js.motion-ready .hero-tagline,
   .js.motion-ready .hero-device-wrap,
   .js.motion-ready [data-reveal="fade"] {
@@ -96,9 +94,10 @@
     transform: none !important;
   }
 
-  .benefits-dot-mobile,
   .journey-overlay,
-  .journey-dot-el {
+  .journey-dot-el,
+  .hero-dot-ghost,
+  .benefits-dot-mobile {
     display: none !important;
   }
 

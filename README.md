@@ -26,7 +26,6 @@ Static portfolio website for Locweb Studio. Plain HTML, CSS, and vanilla JavaScr
 - Copy, packages, and links live directly in `index.html` and `demo/dental/index.html` so the site works with JavaScript turned off.
 - Design tokens (colors, typography scale, spacing) live in `assets/css/tokens.css`.
 - The live site URL is set to `https://locwebstudio.bond` in `index.html`, `robots.txt`, and `sitemap.xml`.
-- Two short Bangla lines marked `lang="bn"` sit under the hero and contact subheadings using system Bangla font fallbacks (no third-party font loads).
 
 ## How to Add LinkedIn
 

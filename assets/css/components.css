@@ -813,28 +813,13 @@
   }
 }
 
-/* Packages note and staircase tiers */
+/* Packages note and equal-height tiers */
 .packages-note {
   margin-top: 14px;
   font-size: var(--text-body);
   font-weight: 600;
   color: var(--muted);
   max-width: 56ch;
-}
-
-/* Bangla lines under hero and contact subheadings */
-.hero-bn {
-  font-size: clamp(0.96875rem, 0.94rem + 0.15vw, 1.0625rem);
-  color: var(--navy-muted);
-  max-width: 46ch;
-  margin-top: -4px;
-}
-
-.contact-bn {
-  margin-top: 10px;
-  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  color: var(--navy-muted);
-  max-width: 44ch;
 }
 
 .tier {
@@ -845,6 +830,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  height: 100%;
 }
 
 @media (min-width: 900px) {
@@ -852,16 +838,7 @@
     padding: 36px 30px;
   }
 
-  .tier-basic {
-    min-height: 410px;
-  }
-
-  .tier-standard {
-    min-height: 452px;
-  }
-
   .tier-premium {
-    min-height: 494px;
     border-color: var(--navy);
   }
 }
@@ -1008,9 +985,10 @@
   margin-top: 18px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 0.9375rem;
-  color: var(--muted);
+  gap: 8px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--navy);
 }
 
 .included-notes strong {
@@ -1073,14 +1051,19 @@
 }
 
 /* About section */
+.about-section .section-h2 {
+  text-wrap: balance;
+}
+
 .about-statement {
-  font-size: clamp(1.5rem, 1.15rem + 1.8vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
   color: var(--navy);
   margin-top: 16px;
-  max-width: 24ch;
+  max-width: 30ch;
+  text-wrap: balance;
 }
 
 .about-body {
@@ -1088,6 +1071,7 @@
   font-size: var(--text-body-lg);
   color: var(--muted);
   max-width: 52ch;
+  text-wrap: balance;
 }
 
 .about-cta {
@@ -1095,15 +1079,15 @@
 }
 
 .about-mark {
-  width: min(320px, 78vw);
+  width: min(260px, 72vw);
   height: auto;
   opacity: 0.92;
 }
 
 @media (min-width: 900px) {
   .about-mark {
-    width: 440px;
-    margin-right: -120px;
+    width: 280px;
+    margin-right: 0;
   }
 }
 
@@ -1144,34 +1128,30 @@
   justify-content: center;
 }
 
-.faq-marker::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--coral);
-  transition: transform 280ms var(--ease-out);
-}
-
+.faq-marker::before,
 .faq-marker::after {
   content: '';
   position: absolute;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1.5px solid var(--navy);
-  opacity: 0.25;
-  transform: scale(0.8);
-  transition: transform 280ms var(--ease-out), opacity 280ms ease;
+  border-radius: 99px;
+  background-color: var(--coral);
+  transition: transform 240ms var(--ease-out), opacity 200ms ease;
 }
 
-.faq-item[open] .faq-marker::before {
-  transform: scale(0.65);
+/* Horizontal bar (stays visible as minus) */
+.faq-marker::before {
+  width: 16px;
+  height: 2.5px;
+}
+
+/* Vertical bar (collapses when open) */
+.faq-marker::after {
+  width: 2.5px;
+  height: 16px;
 }
 
 .faq-item[open] .faq-marker::after {
-  transform: scale(1) rotate(90deg);
-  opacity: 0.7;
+  transform: scaleY(0);
+  opacity: 0;
 }
 
 .faq-answer-wrap {
@@ -1204,25 +1184,11 @@
 .contact-inner {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 40px;
-  align-items: end;
+  gap: 32px;
 }
 
-@media (min-width: 900px) {
-  .contact-inner {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--gutter);
-  }
-
-  .contact-main {
-    grid-column: 1 / span 8;
-  }
-
-  .contact-brand {
-    grid-column: 9 / span 4;
-    display: flex;
-    justify-content: flex-end;
-  }
+.contact-main {
+  max-width: 780px;
 }
 
 .contact-headline {
@@ -1232,6 +1198,16 @@
   letter-spacing: -0.03em;
   color: var(--white);
   margin-top: 16px;
+}
+
+.headline-line {
+  display: inline;
+}
+
+@media (min-width: 900px) {
+  .headline-line {
+    display: block;
+  }
 }
 
 .contact-sub {
@@ -1301,11 +1277,6 @@
 .social-link:hover {
   border-color: var(--coral);
   color: var(--coral);
-}
-
-.contact-stacked-logo {
-  width: 196px;
-  height: auto;
 }
 
 .footer-inner {

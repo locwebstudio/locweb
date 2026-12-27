@@ -17,7 +17,6 @@
   var heroTitle = document.querySelector('.hero-title');
   var heroTagline = document.querySelector('.hero-tagline');
   var heroSub = document.querySelector('.hero-sub');
-  var heroBn = document.querySelector('.hero-bn');
   var deviceWrap = document.getElementById('hero-device-wrap');
   var miniParts = document.querySelectorAll('[data-mini-part]');
 
@@ -154,9 +153,6 @@
     if (heroSub) {
       tl.to(heroSub, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 1.0);
     }
-    if (heroBn) {
-      tl.to(heroBn, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 1.06);
-    }
 
     return function () {
       tl.kill();
@@ -201,9 +197,6 @@
     }
     if (heroSub) {
       tl.to(heroSub, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.5);
-    }
-    if (heroBn) {
-      tl.to(heroBn, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.56);
     }
     if (deviceWrap) {
       tl.to(deviceWrap, { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out' }, 0.62);

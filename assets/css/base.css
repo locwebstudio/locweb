@@ -181,9 +181,3 @@ ol {
 .word-inner {
   display: inline-block;
 }
-
-/* Bangla system font fallback (no third-party font requests) */
-[lang='bn'] {
-  font-family: 'Noto Sans Bengali', 'Nirmala UI', sans-serif;
-  line-height: 1.75;
-}

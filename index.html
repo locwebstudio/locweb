@@ -129,7 +129,7 @@
     </header>
 
     <main class="page-main" id="main">
-      <!-- Desktop travelling dot rail (static SVG path + GPU-composited HTML dot) -->
+      <!-- Travelling dot SVG rail + dot (desktop only) -->
       <svg
         class="journey-overlay"
         id="journey-overlay"
@@ -140,7 +140,7 @@
           id="journey-rail-path"
           d=""
           fill="none"
-          stroke="rgba(255, 107, 74, 0.24)"
+          stroke="rgba(255, 107, 74, 0.45)"
           stroke-width="2"
           stroke-dasharray="5 7"
           opacity="0"
@@ -174,20 +174,21 @@
                   stroke-width="2"
                   opacity="0"
                 />
+                <path
+                  id="logo-mark"
+                  d="M64 64H96V200A24 24 0 0 0 144 200V128H176V200A24 24 0 0 0 224 200V128H256V200A56 56 0 0 1 160 239.19A56 56 0 0 1 64 200Z"
+                  fill="#FFFFFF"
+                />
                 <circle
-                  class="hero-dot-ghost"
                   id="hero-dot-ghost"
+                  class="hero-dot-ghost"
                   cx="200"
                   cy="200"
                   r="16"
                   fill="none"
                   stroke="#FF6B4A"
                   stroke-width="2"
-                />
-                <path
-                  id="logo-mark"
-                  d="M64 64H96V200A24 24 0 0 0 144 200V128H176V200A24 24 0 0 0 224 200V128H256V200A56 56 0 0 1 160 239.19A56 56 0 0 1 64 200Z"
-                  fill="#FFFFFF"
+                  stroke-dasharray="4 4"
                 />
                 <circle id="logo-dot" cx="200" cy="200" r="16" fill="#FF6B4A" />
               </svg>
@@ -208,9 +209,6 @@
 
             <p class="hero-sub">
               Patients find your chamber on the map, open your site, and call or message you in one tap.
-            </p>
-            <p class="hero-bn" lang="bn">
-              রোগী আপনার চেম্বার ম্যাপে খুঁজে পাবেন, আর এক ট্যাপেই কল করবেন।
             </p>
 
             <div class="hero-actions">
@@ -1043,16 +1041,17 @@
           <div class="contact-main">
             <p class="eyebrow">Contact</p>
             <h2 class="contact-headline" id="contact-heading" data-reveal="words">
-              <span class="word-mask"><span class="word-inner">Get</span></span>
-              <span class="word-mask"><span class="word-inner">found.</span></span>
-              <span class="word-mask"><span class="word-inner">Get</span></span>
-              <span class="word-mask"><span class="word-inner">called.</span></span>
+              <span class="headline-line">
+                <span class="word-mask"><span class="word-inner">Get</span></span>
+                <span class="word-mask"><span class="word-inner">found.</span></span>
+              </span>
+              <span class="headline-line">
+                <span class="word-mask"><span class="word-inner">Get</span></span>
+                <span class="word-mask"><span class="word-inner">called.</span></span>
+              </span>
             </h2>
             <p class="contact-sub">
               Message Locweb Studio on WhatsApp to ask about a package or get started.
-            </p>
-            <p class="contact-bn" lang="bn">
-              প্যাকেজ জানতে WhatsApp-এ মেসেজ দিন।
             </p>
 
             <div class="contact-cta-wrap">
@@ -1127,45 +1126,6 @@
                 LinkedIn
               </a>
             </div>
-          </div>
-
-          <div class="contact-brand" aria-hidden="true">
-            <svg
-              class="contact-stacked-logo"
-              viewBox="0 0 600 440"
-              width="196"
-              height="144"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <g transform="translate(140, -44)">
-                <path
-                  d="M64 64H96V200A24 24 0 0 0 144 200V128H176V200A24 24 0 0 0 224 200V128H256V200A56 56 0 0 1 160 239.19A56 56 0 0 1 64 200Z"
-                  fill="#FFFFFF"
-                />
-                <circle cx="200" cy="200" r="16" fill="#FF6B4A" />
-              </g>
-              <text
-                x="300"
-                y="346"
-                text-anchor="middle"
-                fill="#FFFFFF"
-                font-family="Manrope, 'Manrope Fallback', system-ui, sans-serif"
-                font-size="152"
-                font-weight="700"
-                letter-spacing="-0.03em"
-              >locweb</text>
-              <text
-                x="300"
-                y="418"
-                text-anchor="middle"
-                fill="#FFFFFF"
-                font-family="Manrope, 'Manrope Fallback', system-ui, sans-serif"
-                font-size="62"
-                font-weight="500"
-                letter-spacing="0.14em"
-              >studio</text>
-            </svg>
           </div>
         </div>
       </section>

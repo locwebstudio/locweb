@@ -55,13 +55,9 @@ for (const [name, fg, bg, min] of pairs) {
   check(`Contrast: ${name}`, ratio >= min, `${ratio.toFixed(2)}:1 (min ${min}:1)`);
 }
 
-// 2. Bengali script (allowed ONLY in the two requested lang="bn" lines in index.html) and taka sign grep
+// 2. Bengali script (U+0980-U+09FF) and taka sign (U+09F3) strict zero-occurrence grep
 console.log('\n--- Language & Character Rules ---');
 const textExts = new Set(['.html', '.css', '.js', '.mjs', '.svg', '.md', '.txt', '.xml', '.json']);
-const allowedBnPhrases = [
-  'রোগী আপনার চেম্বার ম্যাপে খুঁজে পাবেন, আর এক ট্যাপেই কল করবেন।',
-  'প্যাকেজ জানতে WhatsApp-এ মেসেজ দিন।',
-];
 const bengaliHits = [];
 const takaHits = [];
 
@@ -84,22 +80,14 @@ function walk(dir) {
     else if (textExts.has(path.extname(entry.name))) {
       const content = fs.readFileSync(full, 'utf8');
       if (/\u09F3/.test(content)) takaHits.push(rel);
-      let cleaned = content;
-      if (rel === 'index.html') {
-        for (const phrase of allowedBnPhrases) {
-          cleaned = cleaned.replace(phrase, '');
-        }
-      }
-      if (/[\u0980-\u09FF]/.test(cleaned)) bengaliHits.push(rel);
+      if (/[\u0980-\u09FF]/.test(content)) bengaliHits.push(rel);
     }
   }
 }
 walk(ROOT);
 const rawIndexForBn = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const hasTaggedBn =
-  /lang="bn"[^>]*>[\s\S]*?রোগী আপনার চেম্বার ম্যাপে খুঁজে পাবেন, আর এক ট্যাপেই কল করবেন।/.test(rawIndexForBn) &&
-  /lang="bn"[^>]*>[\s\S]*?প্যাকেজ জানতে WhatsApp-এ মেসেজ দিন।/.test(rawIndexForBn);
-check('Only the two requested lang="bn" lines contain Bengali script', bengaliHits.length === 0 && hasTaggedBn, bengaliHits.join(', '));
+check('Zero Bengali-script characters (U+0980-U+09FF)', bengaliHits.length === 0, bengaliHits.join(', '));
+check('Zero lang="bn" attributes in index.html', !/lang="bn"/i.test(rawIndexForBn));
 check('Zero taka sign (৳)', takaHits.length === 0, takaHits.join(', '));
 
 // 3. Exact URLs, prices, and external link checks
