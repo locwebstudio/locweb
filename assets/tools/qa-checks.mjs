@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+/**
+ * Static QA audit script:
+ * 1. WCAG contrast ratio check across all token color pairs actually used
+ * 2. Bengali-script Unicode range (U+0980-U+09FF) and taka sign (U+09F3) grep
+ * 3. Exact URL, phone, email, price, and external-link rel="noopener noreferrer" checks
+ * 4. Gzipped CSS and JS bundle size budgets (JS <= 40 KB gzip, CSS <= 30 KB gzip)
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+
+const ROOT = process.cwd();
+let failed = false;
+
+function check(label, ok, detail = '') {
+  console.log(`${ok ? 'PASS' : 'FAIL'}: ${label}${detail ? ` — ${detail}` : ''}`);
+  if (!ok) failed = true;
+}
+
+// 1. Contrast ratio helper
+function hexToRgb(hex) {
+  const h = hex.replace('#', '');
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+function lum(hex) {
+  const [r, g, b] = hexToRgb(hex).map((v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(a, b) {
+  const l1 = lum(a);
+  const l2 = lum(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+console.log('--- Contrast Pairs ---');
+const pairs = [
+  ['White on Navy', '#FFFFFF', '#0F2A43', 4.5],
+  ['Navy-muted on Navy', '#CBD7E3', '#0F2A43', 4.5],
+  ['Coral on Navy', '#FF6B4A', '#0F2A43', 4.5],
+  ['Navy on Coral (primary btn)', '#0F2A43', '#FF6B4A', 4.5],
+  ['Navy on Coral Hover', '#0F2A43', '#FF8266', 4.5],
+  ['Navy on Sand', '#0F2A43', '#F6F3EE', 4.5],
+  ['Muted on Sand', '#4A6178', '#F6F3EE', 4.5],
+  ['Muted on White', '#4A6178', '#FFFFFF', 4.5],
+  ['Demo Dark Ink on Teal btn', '#072226', '#1FA3A0', 4.5],
+  ['Demo Teal-Dark on White', '#147472', '#FFFFFF', 4.5],
+  ['Demo Teal-Dark on Tint', '#147472', '#F4F9F9', 4.5],
+];
+for (const [name, fg, bg, min] of pairs) {
+  const ratio = contrast(fg, bg);
+  check(`Contrast: ${name}`, ratio >= min, `${ratio.toFixed(2)}:1 (min ${min}:1)`);
+}
+
+// 2. Bengali script and taka sign grep (excluding source/ and vendor/ and node_modules/)
+console.log('\n--- Language & Character Rules ---');
+const textExts = new Set(['.html', '.css', '.js', '.mjs', '.svg', '.md', '.txt', '.xml', '.json']);
+const bengaliHits = [];
+const takaHits = [];
+
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const rel = path.relative(ROOT, path.join(dir, entry.name));
+    if (
+      entry.name === 'node_modules' ||
+      entry.name === '.git' ||
+      entry.name === 'dist' ||
+      entry.name === '.playwright-cli' ||
+      rel.startsWith('assets/img/source') ||
+      rel.startsWith('assets/js/vendor') ||
+      rel === 'assets/tools/qa-checks.mjs'
+    ) {
+      continue;
+    }
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (textExts.has(path.extname(entry.name))) {
+      const content = fs.readFileSync(full, 'utf8');
+      if (/[\u0980-\u09FF]/.test(content)) bengaliHits.push(rel);
+      if (/\u09F3/.test(content)) takaHits.push(rel);
+    }
+  }
+}
+walk(ROOT);
+check('Zero Bengali-script characters (U+0980–U+09FF)', bengaliHits.length === 0, bengaliHits.join(', '));
+check('Zero taka sign (৳)', takaHits.length === 0, takaHits.join(', '));
+
+// 3. Exact URLs, prices, and external link checks
+console.log('\n--- Facts & Links ---');
+const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const demoHtml = fs.readFileSync(path.join(ROOT, 'demo/dental/index.html'), 'utf8');
+
+const requiredStrings = [
+  'https://wa.me/8801933048675',
+  'tel:+8801933048675',
+  '01933048675',
+  'mailto:locwebstudiobd@gmail.com',
+  'https://www.facebook.com/locwebstudio',
+  'https://github.com/locwebstudio',
+  'https://www.securitydepositdeadline.bond/',
+  'https://github.com/zyntaxadmin-ai/deposit-calculator',
+  'https://github.com/zyntaxadmin-ai/LifeWay-',
+  'BDT 8,000',
+  'BDT 10,000',
+  'BDT 15,000',
+  'BDT 500/month',
+  'BDT 800/month',
+  'BDT 1,500/month',
+  'Get found. Get called.',
+  'Bangla and English',
+  'We do not build online serial, payment or patient records.',
+];
+for (const s of requiredStrings) {
+  check(`index.html contains "${s}"`, indexHtml.includes(s));
+}
+check('Zero query params on wa.me link', !/wa\.me\/8801933048675\?/.test(indexHtml + demoHtml));
+
+// External anchors must have rel="noopener noreferrer"
+const extAnchors = [...(indexHtml + demoHtml).matchAll(/<a\b[^>]*href="https?:\/\/[^"]*"[^>]*>/gi)];
+const missingRel = extAnchors.filter((m) => !/rel="noopener noreferrer"/.test(m[0]));
+check('All external links have rel="noopener noreferrer"', missingRel.length === 0, `${extAnchors.length} checked`);
+
+// LinkedIn anchor must be hidden with no href
+const liMatch = indexHtml.match(/<a\b[^>]*data-social="linkedin"[^>]*>/i);
+check(
+  'LinkedIn anchor hidden with no href',
+  Boolean(liMatch && /\bhidden\b/.test(liMatch[0]) && !/\bhref=/.test(liMatch[0]))
+);
+
+// Demo robots noindex
+check('Demo page has noindex,nofollow', /content="noindex,nofollow"/.test(demoHtml));
+check('Demo title starts with [Sample]', /<title>\[Sample\]/.test(demoHtml));
+
+// 4. Gzipped own CSS & JS size budgets
+console.log('\n--- Gzip Budgets ---');
+function gzipSize(files) {
+  let raw = 0;
+  let gz = 0;
+  for (const f of files) {
+    const buf = fs.readFileSync(path.join(ROOT, f));
+    raw += buf.length;
+    gz += zlib.gzipSync(buf).length;
+  }
+  return { raw, gz };
+}
+const ownCss = [
+  'assets/css/tokens.css',
+  'assets/css/base.css',
+  'assets/css/layout.css',
+  'assets/css/components.css',
+  'assets/css/motion.css',
+];
+const ownJs = [
+  'assets/js/config.js',
+  'assets/js/main.js',
+  'assets/js/intro.js',
+  'assets/js/reveal.js',
+  'assets/js/work.js',
+  'assets/js/journey.js',
+  'assets/js/interactions.js',
+];
+const cssStat = gzipSize(ownCss);
+const jsStat = gzipSize(ownJs);
+check(
+  'Own CSS gzip <= 30 KB',
+  cssStat.gz <= 30720,
+  `${(cssStat.gz / 1024).toFixed(2)} KB gzip (${(cssStat.raw / 1024).toFixed(2)} KB raw)`
+);
+check(
+  'Own JS gzip <= 40 KB',
+  jsStat.gz <= 40960,
+  `${(jsStat.gz / 1024).toFixed(2)} KB gzip (${(jsStat.raw / 1024).toFixed(2)} KB raw)`
+);
+
+if (failed) {
+  process.exit(1);
+}
+console.log('\nAll static QA checks passed.');

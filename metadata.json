@@ -1,0 +1,6 @@
+{
+  "name": "Locweb Studio",
+  "description": "Locweb Studio builds websites and Google Map setups for dental chambers in Bangladesh. Get found. Get called. Message us on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

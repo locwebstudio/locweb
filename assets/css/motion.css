@@ -1,0 +1,108 @@
+/* Motion-ready states and reduced-motion safety */
+
+/* Initial hidden states apply ONLY when JS loaded GSAP + ScrollTrigger */
+.js.motion-ready .hero-sub,
+.js.motion-ready .hero-tagline {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js.motion-ready .hero-device-wrap {
+  opacity: 0;
+  transform: translateY(48px);
+}
+
+/* H1 words start clipped below line until intro runs */
+.js.motion-ready .hero-title .word-inner {
+  transform: translateY(110%);
+}
+
+/* Section text reveals */
+.js.motion-ready [data-reveal="words"] .word-inner {
+  transform: translateY(110%);
+}
+
+.js.motion-ready [data-reveal="fade"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Hairline rule starts scaled to 0 only when motion-ready */
+.js.motion-ready .sheet-rule {
+  transform: translateX(-50%) scaleX(0);
+}
+
+/* Process line fill starts empty only when motion-ready */
+.js.motion-ready .process-line-fill {
+  transform: scaleY(0);
+}
+
+@media (min-width: 900px) {
+  .js.motion-ready .process-line-fill {
+    transform: scaleX(0);
+  }
+}
+
+/* Ensure WhatsApp CTAs are ALWAYS visible and clickable from t=0 */
+.btn-wa-primary {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Hero dot hollow ring (visible only when travelling dot leaves bowl 2 on desktop) */
+.hero-dot-ghost {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.hero-dot-ghost.is-visible {
+  opacity: 1;
+}
+
+/* Global reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js.motion-ready .hero-sub,
+  .js.motion-ready .hero-tagline,
+  .js.motion-ready .hero-device-wrap,
+  .js.motion-ready [data-reveal="fade"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .js.motion-ready .hero-title .word-inner,
+  .js.motion-ready [data-reveal="words"] .word-inner {
+    transform: none !important;
+  }
+
+  .js.motion-ready .sheet-rule {
+    transform: translateX(-50%) scaleX(1) !important;
+  }
+
+  .js.motion-ready .process-line-fill {
+    transform: none !important;
+  }
+
+  .benefits-dot-mobile,
+  .journey-overlay,
+  .journey-dot-el {
+    display: none !important;
+  }
+
+  .js.motion-ready .station .station-title,
+  .js.motion-ready .station .station-desc {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

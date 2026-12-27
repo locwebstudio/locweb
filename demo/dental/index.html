@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[Sample] Sample Dental Chamber | Demo</title>
+    <meta
+      name="description"
+      content="Sample dental chamber website demo by Locweb Studio. Invented placeholder content only. Not a real clinic."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#0F2A43" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/assets/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/demo-dental.css" />
+  </head>
+  <body class="demo-body">
+    <a class="skip-link" href="#demo-main">Skip to content</a>
+
+    <!-- Non-dismissible sticky sample banner -->
+    <div class="demo-banner" role="region" aria-label="Sample site notice">
+      SAMPLE — Locweb Studio demo. Not a real clinic.
+    </div>
+
+    <header class="demo-header">
+      <div class="container demo-header-inner">
+        <a class="demo-brand" href="#top">Sample Dental Chamber</a>
+        <nav class="demo-nav" aria-label="Sample chamber navigation">
+          <a href="#services">Services</a>
+          <a href="#doctor">Doctor</a>
+          <a href="#gallery">Photos</a>
+          <a href="#location">Location</a>
+        </nav>
+        <span class="demo-badge">Sample</span>
+      </div>
+    </header>
+
+    <main id="demo-main">
+      <!-- Hero -->
+      <section class="demo-hero">
+        <div class="container demo-hero-grid">
+          <div data-demo-reveal>
+            <span class="demo-badge">Sample chamber layout</span>
+            <h1 class="demo-h1">Sample Dental Chamber</h1>
+            <p class="demo-lead">
+              Example homepage showing how a Standard package website presents hours, services, doctor details, and direct calling on a phone.
+            </p>
+            <div class="demo-btn-row">
+              <a class="demo-btn-wa" href="#" aria-disabled="true" data-sample-btn>WhatsApp</a>
+              <a class="demo-btn-call" href="#" aria-disabled="true" data-sample-btn>Call 01XXXXXXXXX</a>
+            </div>
+          </div>
+
+          <div class="demo-hours-card" data-demo-reveal>
+            <p class="demo-label">Example hours</p>
+            <div class="demo-hours-list">
+              <div class="demo-hours-row">
+                <span class="demo-hours-day">Saturday – Thursday</span>
+                <span class="demo-hours-time">4:00 PM – 9:00 PM</span>
+              </div>
+              <div class="demo-hours-row">
+                <span class="demo-hours-day">Friday</span>
+                <span class="demo-hours-time">Closed</span>
+              </div>
+              <div class="demo-hours-row">
+                <span class="demo-hours-day">Phone</span>
+                <span class="demo-hours-time">01XXXXXXXXX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="demo-section demo-section-tint" id="services">
+        <div class="container">
+          <p class="demo-label">Example services</p>
+          <h2 class="demo-h2">Common chamber treatments</h2>
+
+          <ul class="demo-services-list" data-demo-reveal>
+            <li class="demo-service-row">
+              <span class="demo-service-name">Scaling and polishing</span>
+              <span class="demo-service-note">Example service</span>
+            </li>
+            <li class="demo-service-row">
+              <span class="demo-service-name">Filling</span>
+              <span class="demo-service-note">Example service</span>
+            </li>
+            <li class="demo-service-row">
+              <span class="demo-service-name">Root canal treatment</span>
+              <span class="demo-service-note">Example service</span>
+            </li>
+            <li class="demo-service-row">
+              <span class="demo-service-name">Extraction</span>
+              <span class="demo-service-note">Example service</span>
+            </li>
+            <li class="demo-service-row">
+              <span class="demo-service-name">Braces consultation</span>
+              <span class="demo-service-note">Example service</span>
+            </li>
+          </ul>
+
+          <div class="demo-service-detail" data-demo-reveal>
+            <p class="demo-label">Service page preview</p>
+            <h3>Scaling and polishing</h3>
+            <p>
+              In a real Standard package site, this section explains the treatment in plain language so patients know what to expect before calling the chamber. No online serial or payment forms are included.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doctor profile -->
+      <section class="demo-section" id="doctor">
+        <div class="container">
+          <div class="demo-doctor" data-demo-reveal>
+            <div class="demo-avatar" aria-hidden="true">DS</div>
+            <div>
+              <p class="demo-label">Sample doctor profile</p>
+              <h2 class="demo-doctor-name">Dr. Sample Name</h2>
+              <p class="demo-doctor-bio">
+                Placeholder doctor biography. On a live chamber website, this space displays the real doctor photo, qualifications, and visiting schedule provided by the clinic.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Photo gallery -->
+      <section class="demo-section demo-section-tint" id="gallery">
+        <div class="container">
+          <p class="demo-label">Example gallery</p>
+          <h2 class="demo-h2">Chamber photos</h2>
+          <div class="demo-gallery" data-demo-reveal>
+            <div class="demo-photo-placeholder">Photo</div>
+            <div class="demo-photo-placeholder">Photo</div>
+            <div class="demo-photo-placeholder">Photo</div>
+            <div class="demo-photo-placeholder">Photo</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Map & address -->
+      <section class="demo-section" id="location">
+        <div class="container demo-map-grid" data-demo-reveal>
+          <div class="demo-map-placeholder" role="img" aria-label="Map goes here (sample)">
+            <svg
+              class="demo-map-svg"
+              viewBox="0 0 640 400"
+              fill="none"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M0 100H640M0 200H640M0 300H640M140 0V400M320 0V400M500 0V400" stroke="#C8DCE0" stroke-width="2" />
+              <path d="M0 160L260 160L320 200L640 200" stroke="#FFFFFF" stroke-width="10" />
+              <path d="M320 0V400" stroke="#FFFFFF" stroke-width="8" />
+              <path d="M320 128C297 128 280 145 280 168C280 198 320 232 320 232C320 232 360 198 360 168C360 145 343 128 320 128Z" fill="#1FA3A0" />
+              <circle cx="320" cy="168" r="14" fill="#FFFFFF" />
+            </svg>
+            <span class="demo-map-tag">Map goes here (sample)</span>
+          </div>
+
+          <div>
+            <p class="demo-label">Sample location</p>
+            <h2 class="demo-h2">Visit the chamber</h2>
+            <div class="demo-address-list">
+              <p><strong>Address:</strong> Sample Road, Sample City</p>
+              <p><strong>Phone:</strong> 01XXXXXXXXX</p>
+              <p><strong>Hours:</strong> Sat–Thu, 4:00 PM – 9:00 PM (example hours)</p>
+            </div>
+            <div class="demo-btn-row">
+              <a class="demo-btn-wa" href="#" aria-disabled="true" data-sample-btn>WhatsApp</a>
+              <a class="demo-btn-call" href="#" aria-disabled="true" data-sample-btn>Call</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="demo-footer">
+      <div class="container">
+        <p><strong>SAMPLE — Locweb Studio demo. Not a real clinic.</strong></p>
+      </div>
+    </footer>
+
+    <!-- Real Locweb Studio block OUTSIDE the sample frame -->
+    <aside class="studio-promo-band" aria-label="About Locweb Studio">
+      <div class="container studio-promo-inner">
+        <div>
+          <svg
+            class="studio-promo-logo"
+            viewBox="56 56 840 208"
+            width="122"
+            height="30"
+            role="img"
+            aria-label="Locweb Studio"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title>Locweb Studio</title>
+            <path
+              d="M64 64H96V200A24 24 0 0 0 144 200V128H176V200A24 24 0 0 0 224 200V128H256V200A56 56 0 0 1 160 239.19A56 56 0 0 1 64 200Z"
+              fill="#FFFFFF"
+            />
+            <circle cx="200" cy="200" r="16" fill="#FF6B4A" />
+            <text
+              x="308"
+              y="189"
+              fill="#FFFFFF"
+              font-family="Manrope, 'Manrope Fallback', system-ui, sans-serif"
+              font-size="168"
+              font-weight="700"
+              letter-spacing="-0.03em"
+            >locweb</text>
+            <text
+              x="314"
+              y="253"
+              fill="#FFFFFF"
+              font-family="Manrope, 'Manrope Fallback', system-ui, sans-serif"
+              font-size="68"
+              font-weight="500"
+              letter-spacing="0.06em"
+            >studio</text>
+          </svg>
+          <h2 class="studio-promo-heading">Want a site like this for your chamber?</h2>
+        </div>
+
+        <div class="studio-promo-actions">
+          <a
+            class="btn btn-primary btn-wa-primary"
+            href="https://wa.me/8801933048675"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Message us on WhatsApp
+          </a>
+          <a class="btn-link-light" href="/">Back to Locweb Studio</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="demo-toast" id="demo-toast" role="status" aria-live="polite"></div>
+
+    <script src="/assets/js/vendor/gsap.min.js" defer></script>
+    <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="/assets/js/demo-dental.js" defer></script>
+  </body>
+</html>

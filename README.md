@@ -1,11 +1,88 @@
-<div align="center">
+# Locweb Studio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Static portfolio website for Locweb Studio. Plain HTML, CSS, and vanilla JavaScript with no framework and no build step required for deployment.
 
-  <h1>Built with AI Studio</h2>
+## Self-Hosted Vendor Versions
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- GSAP: `3.15.1` (`assets/js/vendor/gsap.min.js`)
+- ScrollTrigger: `3.15.1` (`assets/js/vendor/ScrollTrigger.min.js`)
+- Manrope variable font (Latin subset): `@fontsource-variable/manrope` `6.0.0` (`assets/fonts/manrope-latin.woff2`)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Project Structure
 
-</div>
+- `index.html`: main single-page studio site (`#top`, `#work`, `#benefits`, `#packages`, `#process`, `#about`, `#faq`, `#contact`)
+- `demo/dental/index.html`: unmistakable sample dental chamber demo (`noindex,nofollow`)
+- `favicon.svg`: exact `locweb-icon.svg` copy with white background tile
+- `assets/css/`: `tokens.css`, `base.css`, `layout.css`, `components.css`, `motion.css`, `demo-dental.css`
+- `assets/js/`: `config.js`, `main.js`, `intro.js`, `reveal.js`, `work.js`, `journey.js`, `interactions.js`, `demo-dental.js`
+- `assets/img/source/`: original icon SVG and supplied PNG preview references
+- `assets/img/`: derived transparent and reversed SVGs, `mapgrid.svg`, `og-image.png`, `favicon-32.png`, `apple-touch-icon.png`
+- `assets/tools/`: `make-logos.mjs`, `verify-logos.mjs`, `qa-checks.mjs`
+- `_headers`, `robots.txt`, `sitemap.xml`: Cloudflare Pages configuration
+
+## How to Edit
+
+- Copy, packages, and links live directly in `index.html` and `demo/dental/index.html` so the site works with JavaScript turned off.
+- Design tokens (colors, typography scale, spacing) live in `assets/css/tokens.css`.
+- Search and replace `REPLACE_WITH_SITE_URL` across `index.html`, `robots.txt`, and `sitemap.xml` with your final `https://` domain (no trailing slash).
+
+## How to Add LinkedIn
+
+Edit `assets/js/config.js` and fill in your HTTPS LinkedIn URL:
+
+```js
+window.LOCWEB_CONFIG = {
+  linkedin: 'https://www.linkedin.com/company/your-page',
+};
+```
+
+While empty, the LinkedIn anchor remains hidden with no `href`.
+
+## How to Add Real Work Screenshots
+
+Save compressed screenshots in `assets/img/work/` and replace the `.placeholder-tile` blocks inside `index.html` (both the mobile accordion preview and the desktop `#work-preview-float` panel) with `<img src="/assets/img/work/..." width="..." height="..." loading="lazy" alt="">`.
+
+## How to Supply Original Source SVGs
+
+Only PNG preview references were available in the build workspace. When you have the original `locweb-horizontal.svg`, `locweb-icon.svg`, and `locweb-stacked.svg`, place them in `assets/img/source/` and run:
+
+```bash
+node assets/tools/make-logos.mjs
+node assets/tools/verify-logos.mjs
+```
+
+The script removes white backgrounds and metadata blocks, keeps exact path and circle geometry, generates reversed white-on-navy variants, and copies `locweb-icon.svg` to `favicon.svg`.
+
+## Deploy on Cloudflare Pages
+
+1. Connect this repository to Cloudflare Pages.
+2. Leave the **Build command** blank (no build step).
+3. Set the **Build output directory** to `/` (repo root).
+4. Replace `REPLACE_WITH_SITE_URL` before launch so canonical, Open Graph, JSON-LD, `robots.txt`, and `sitemap.xml` resolve cleanly.
+
+## Decisions
+
+- **Logo lockups**: Used the exact icon `<path d=...>` and `<circle cx=200 cy=200 r=16>` geometry specified in the brief for `locweb-icon.svg`, `/favicon.svg`, and the inline hero icon. Paired that exact mark with geometric `Manrope` lowercase wordmark text (`locweb` / `studio`) matching the supplied horizontal PNG aspect ratio because the three original SVG files were not attached.
+- **Self-hosted assets**: Downloaded pinned GSAP `3.15.1` and variable Latin Manrope (`23.6 KB`) locally so the site runs with zero third-party network calls and strict `default-src 'self'` CSP.
+- **Button contrast on teal demo**: Used dark ink (`#072226`) on `#1FA3A0` teal buttons in `/demo/dental/` and `#147472` for small teal labels on white so every label passes WCAG AA contrast.
+- **Hero icon visibility**: Kept the hero SVG icon complete and unmasked in static HTML; `intro.js` creates and removes `<mask id="hero-mark-mask">` only when animating so no-JS and reduced-motion states always display the full mark.
+- **No external forms or trackers**: Excluded contact forms, analytics scripts, and third-party embeds to keep the page fast, static, and focused on WhatsApp.
+
+## Copy to Review
+
+- Hero headline, supporting line, and CTA labels (`index.html`).
+- Work row descriptions, especially the neutral one-line description for Security Deposit Calculator (`A web calculator for security deposit deadlines.`).
+- Benefits station headlines and descriptions.
+- Package feature wording and `Included in every package` notes.
+- Process step wording and FAQ answers.
+- About section statement and paragraph.
+- Sample Dental Chamber copy on `/demo/dental/`.
+
+## Owner Must Confirm
+
+- **Domain ownership wording**: Current FAQ states only that `.com` domain is included for year one and renewal is paid by the client thereafter. Confirm who holds registrant ownership.
+- **Monthly maintenance scope**: Current copy uses only the word "maintenance" without specifying updates, edits, or uptime tasks.
+- **Hosting after year one**: Confirm whether hosting is included in the monthly maintenance fee or billed separately after year one.
+- **Domain renewal price**: Confirm the renewal amount or registrar rate.
+- **Security Deposit Calculator details**: Confirm whether additional factual details should be added after reviewing the live site.
+- **Original logo SVG files**: Supply `locweb-horizontal.svg`, `locweb-icon.svg`, and `locweb-stacked.svg` to replace the fallback wordmark typography.

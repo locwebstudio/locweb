@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" role="img" aria-label="Locweb Studio">
+  <title>Locweb Studio</title>
+  <g transform="translate(140, -44)">
+    <path id="logo-mark" d="M64 64H96V200A24 24 0 0 0 144 200V128H176V200A24 24 0 0 0 224 200V128H256V200A56 56 0 0 1 160 239.19A56 56 0 0 1 64 200Z" fill="#FFFFFF"/>
+    <circle id="logo-dot" cx="200" cy="200" r="16" fill="#FF6B4A"/>
+  </g>
+  <text x="300" y="346" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="152" font-weight="700" letter-spacing="-0.03em">locweb</text>
+  <text x="300" y="418" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="500" letter-spacing="0.14em">studio</text>
+</svg>
