@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /demo/
 
-Sitemap: REPLACE_WITH_SITE_URL/sitemap.xml
+Sitemap: https://locwebstudio.bond/sitemap.xml

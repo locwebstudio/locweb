@@ -16,15 +16,17 @@ Static portfolio website for Locweb Studio. Plain HTML, CSS, and vanilla JavaScr
 - `assets/css/`: `tokens.css`, `base.css`, `layout.css`, `components.css`, `motion.css`, `demo-dental.css`
 - `assets/js/`: `config.js`, `main.js`, `intro.js`, `reveal.js`, `work.js`, `journey.js`, `interactions.js`, `demo-dental.js`
 - `assets/img/source/`: original icon SVG and supplied PNG preview references
+- `assets/img/work/`: compressed WebP work screenshots (`deposit.webp`, `lifeline.webp`)
 - `assets/img/`: derived transparent and reversed SVGs, `mapgrid.svg`, `og-image.png`, `favicon-32.png`, `apple-touch-icon.png`
-- `assets/tools/`: `make-logos.mjs`, `verify-logos.mjs`, `qa-checks.mjs`
+- `assets/tools/`: `build-site.mjs`, `make-logos.mjs`, `verify-logos.mjs`, `qa-checks.mjs`
 - `_headers`, `robots.txt`, `sitemap.xml`: Cloudflare Pages configuration
 
 ## How to Edit
 
 - Copy, packages, and links live directly in `index.html` and `demo/dental/index.html` so the site works with JavaScript turned off.
 - Design tokens (colors, typography scale, spacing) live in `assets/css/tokens.css`.
-- Search and replace `REPLACE_WITH_SITE_URL` across `index.html`, `robots.txt`, and `sitemap.xml` with your final `https://` domain (no trailing slash).
+- The live site URL is set to `https://locwebstudio.bond` in `index.html`, `robots.txt`, and `sitemap.xml`.
+- Two short Bangla lines marked `lang="bn"` sit under the hero and contact subheadings using system Bangla font fallbacks (no third-party font loads).
 
 ## How to Add LinkedIn
 
@@ -56,9 +58,9 @@ The script removes white backgrounds and metadata blocks, keeps exact path and c
 ## Deploy on Cloudflare Pages
 
 1. Connect this repository to Cloudflare Pages.
-2. Leave the **Build command** blank (no build step).
-3. Set the **Build output directory** to `/` (repo root).
-4. Replace `REPLACE_WITH_SITE_URL` before launch so canonical, Open Graph, JSON-LD, `robots.txt`, and `sitemap.xml` resolve cleanly.
+2. Set the **Build command** to: `node assets/tools/build-site.mjs`
+3. Set the **Build output directory** to: `dist`
+4. The build script copies only `index.html`, `demo/`, `assets/` (excluding `assets/tools` and `assets/img/source`), `favicon.svg`, `_headers`, `robots.txt`, and `sitemap.xml`.
 
 ## Decisions
 

@@ -2,6 +2,7 @@
 
 /* Initial hidden states apply ONLY when JS loaded GSAP + ScrollTrigger */
 .js.motion-ready .hero-sub,
+.js.motion-ready .hero-bn,
 .js.motion-ready .hero-tagline {
   opacity: 0;
   transform: translateY(16px);
@@ -74,6 +75,7 @@
   }
 
   .js.motion-ready .hero-sub,
+  .js.motion-ready .hero-bn,
   .js.motion-ready .hero-tagline,
   .js.motion-ready .hero-device-wrap,
   .js.motion-ready [data-reveal="fade"] {

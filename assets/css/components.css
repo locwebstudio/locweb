@@ -484,6 +484,23 @@
   max-width: 340px;
 }
 
+.work-shot-frame {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 14px;
+  border: 1.5px solid var(--sand-rule);
+  background-color: var(--white);
+  padding: 6px;
+  overflow: hidden;
+}
+
+.work-shot-img {
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  object-fit: contain;
+}
+
 /* Screenshot placeholder tile */
 .placeholder-tile {
   aspect-ratio: 3 / 2;
@@ -633,6 +650,23 @@
     border-radius: 0;
   }
 
+  .work-preview-float.is-portrait {
+    width: 236px;
+    height: 410px;
+  }
+
+  .work-preview-item--portrait {
+    padding: 10px;
+    background-color: var(--sand);
+  }
+
+  .work-preview-shot {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
   .work-preview-mini {
     width: 100%;
     height: 100%;
@@ -779,7 +813,30 @@
   }
 }
 
-/* Packages staircase tiers */
+/* Packages note and staircase tiers */
+.packages-note {
+  margin-top: 14px;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+/* Bangla lines under hero and contact subheadings */
+.hero-bn {
+  font-size: clamp(0.96875rem, 0.94rem + 0.15vw, 1.0625rem);
+  color: var(--navy-muted);
+  max-width: 46ch;
+  margin-top: -4px;
+}
+
+.contact-bn {
+  margin-top: 10px;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  color: var(--navy-muted);
+  max-width: 44ch;
+}
+
 .tier {
   background-color: var(--white);
   border: 1.5px solid var(--sand-rule);

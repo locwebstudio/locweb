@@ -55,9 +55,13 @@ for (const [name, fg, bg, min] of pairs) {
   check(`Contrast: ${name}`, ratio >= min, `${ratio.toFixed(2)}:1 (min ${min}:1)`);
 }
 
-// 2. Bengali script and taka sign grep (excluding source/ and vendor/ and node_modules/)
+// 2. Bengali script (allowed ONLY in the two requested lang="bn" lines in index.html) and taka sign grep
 console.log('\n--- Language & Character Rules ---');
 const textExts = new Set(['.html', '.css', '.js', '.mjs', '.svg', '.md', '.txt', '.xml', '.json']);
+const allowedBnPhrases = [
+  'রোগী আপনার চেম্বার ম্যাপে খুঁজে পাবেন, আর এক ট্যাপেই কল করবেন।',
+  'প্যাকেজ জানতে WhatsApp-এ মেসেজ দিন।',
+];
 const bengaliHits = [];
 const takaHits = [];
 
@@ -79,21 +83,35 @@ function walk(dir) {
     if (entry.isDirectory()) walk(full);
     else if (textExts.has(path.extname(entry.name))) {
       const content = fs.readFileSync(full, 'utf8');
-      if (/[\u0980-\u09FF]/.test(content)) bengaliHits.push(rel);
       if (/\u09F3/.test(content)) takaHits.push(rel);
+      let cleaned = content;
+      if (rel === 'index.html') {
+        for (const phrase of allowedBnPhrases) {
+          cleaned = cleaned.replace(phrase, '');
+        }
+      }
+      if (/[\u0980-\u09FF]/.test(cleaned)) bengaliHits.push(rel);
     }
   }
 }
 walk(ROOT);
-check('Zero Bengali-script characters (U+0980–U+09FF)', bengaliHits.length === 0, bengaliHits.join(', '));
+const rawIndexForBn = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const hasTaggedBn =
+  /lang="bn"[^>]*>[\s\S]*?রোগী আপনার চেম্বার ম্যাপে খুঁজে পাবেন, আর এক ট্যাপেই কল করবেন।/.test(rawIndexForBn) &&
+  /lang="bn"[^>]*>[\s\S]*?প্যাকেজ জানতে WhatsApp-এ মেসেজ দিন।/.test(rawIndexForBn);
+check('Only the two requested lang="bn" lines contain Bengali script', bengaliHits.length === 0 && hasTaggedBn, bengaliHits.join(', '));
 check('Zero taka sign (৳)', takaHits.length === 0, takaHits.join(', '));
 
 // 3. Exact URLs, prices, and external link checks
 console.log('\n--- Facts & Links ---');
-const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const indexHtml = rawIndexForBn;
 const demoHtml = fs.readFileSync(path.join(ROOT, 'demo/dental/index.html'), 'utf8');
+const robotsTxt = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+const sitemapXml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 
 const requiredStrings = [
+  'https://locwebstudio.bond/',
+  'https://locwebstudio.bond/assets/img/og-image.png',
   'https://wa.me/8801933048675',
   'tel:+8801933048675',
   '01933048675',
@@ -111,11 +129,23 @@ const requiredStrings = [
   'BDT 1,500/month',
   'Get found. Get called.',
   'Bangla and English',
+  'Map on your website',
+  'Google Business Profile setup is included in Standard and Premium.',
+  'Will my chamber show on Google Maps?',
+  'If you stop monthly maintenance, your website stays online; updates stop.',
+  'What happens if I stop paying monthly maintenance?',
+  'Your website stays online, but we stop making updates. Domain renewal is paid by you.',
   'We do not build online serial, payment or patient records.',
 ];
 for (const s of requiredStrings) {
   check(`index.html contains "${s}"`, indexHtml.includes(s));
 }
+check(
+  'No REPLACE_WITH_SITE_URL left in index.html, robots.txt, or sitemap.xml',
+  !/REPLACE_WITH_SITE_URL/.test(indexHtml + robotsTxt + sitemapXml)
+);
+check('robots.txt points to https://locwebstudio.bond/sitemap.xml', robotsTxt.includes('Sitemap: https://locwebstudio.bond/sitemap.xml'));
+check('sitemap.xml points to https://locwebstudio.bond/', sitemapXml.includes('<loc>https://locwebstudio.bond/</loc>'));
 check('Zero query params on wa.me link', !/wa\.me\/8801933048675\?/.test(indexHtml + demoHtml));
 
 // External anchors must have rel="noopener noreferrer"

@@ -30,7 +30,17 @@
   var yTo = gsap.quickTo(floatEl, 'y', { duration: 0.45, ease: 'power3.out' });
   var isVisible = false;
 
+  function getClampedPos(clientX, clientY) {
+    var w = floatEl.classList.contains('is-portrait') ? 236 : 360;
+    var h = floatEl.classList.contains('is-portrait') ? 410 : 240;
+    return {
+      x: Math.min(window.innerWidth - (w + 24), Math.max(24, clientX + 28)),
+      y: Math.min(window.innerHeight - (h + 24), Math.max(92, clientY - Math.round(h / 2))),
+    };
+  }
+
   function setPreview(key) {
+    floatEl.classList.toggle('is-portrait', key === 'deposit' || key === 'lifeline');
     previewItems.forEach(function (item) {
       item.classList.toggle('is-active', item.getAttribute('data-preview') === key);
     });
@@ -38,14 +48,13 @@
 
   function showPreview(key, clientX, clientY) {
     setPreview(key);
-    var targetX = Math.min(window.innerWidth - 384, Math.max(24, clientX + 28));
-    var targetY = Math.min(window.innerHeight - 264, Math.max(92, clientY - 120));
+    var pos = getClampedPos(clientX, clientY);
     if (!isVisible) {
-      gsap.set(floatEl, { x: targetX, y: targetY, visibility: 'visible' });
+      gsap.set(floatEl, { x: pos.x, y: pos.y, visibility: 'visible' });
       isVisible = true;
     } else {
-      xTo(targetX);
-      yTo(targetY);
+      xTo(pos.x);
+      yTo(pos.y);
     }
     gsap.to(floatEl, {
       opacity: 1,
@@ -80,10 +89,9 @@
     });
     row.addEventListener('mousemove', function (e) {
       if (!canHover.matches || !isVisible) return;
-      var targetX = Math.min(window.innerWidth - 384, Math.max(24, e.clientX + 28));
-      var targetY = Math.min(window.innerHeight - 264, Math.max(92, e.clientY - 120));
-      xTo(targetX);
-      yTo(targetY);
+      var pos = getClampedPos(e.clientX, e.clientY);
+      xTo(pos.x);
+      yTo(pos.y);
     });
     row.addEventListener('mouseleave', hidePreview);
     row.addEventListener('focusin', function () {
