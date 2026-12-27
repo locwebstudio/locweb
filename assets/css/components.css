@@ -1201,13 +1201,7 @@
 }
 
 .headline-line {
-  display: inline;
-}
-
-@media (min-width: 900px) {
-  .headline-line {
-    display: block;
-  }
+  display: block;
 }
 
 .contact-sub {
