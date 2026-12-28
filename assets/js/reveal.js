@@ -179,22 +179,6 @@
       });
     });
 
-    // Subtle smoothed parallax lift on hero content as Work sheet rises over it
-    var heroInner = document.querySelector('.hero-inner');
-    var workSection = document.getElementById('work');
-    if (heroInner && workSection) {
-      gsap.to(heroInner, {
-        y: -40,
-        ease: 'none',
-        force3D: true,
-        scrollTrigger: {
-          trigger: workSection,
-          start: 'top bottom',
-          end: 'top 35%',
-          scrub: 0.45,
-        },
-      });
-    }
     return cleanupAboutDesktop;
   });
 

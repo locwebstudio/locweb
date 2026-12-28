@@ -16,10 +16,14 @@ Static portfolio website for Locweb Studio. Plain HTML, CSS, and vanilla JavaScr
 - `assets/css/`: `tokens.css`, `base.css`, `layout.css`, `components.css`, `motion.css`, `demo-dental.css`
 - `assets/js/`: `config.js`, `main.js`, `intro.js`, `reveal.js`, `work.js`, `journey.js`, `interactions.js`, `demo-dental.js`
 - `assets/img/source/`: original icon SVG and supplied PNG preview references
-- `assets/img/work/`: compressed WebP work screenshots (`deposit.webp`, `lifeline.webp`)
-- `assets/img/`: derived transparent and reversed SVGs, `mapgrid.svg`, `og-image.png`, `favicon-32.png`, `apple-touch-icon.png`
+- `assets/img/work/`: compressed WebP work screenshots (`dental.webp`, `deposit.webp`, `lifeline.webp`)
+- `assets/img/`: `hero.webp`, `hero-mobile.webp`, derived transparent and reversed SVGs, `mapgrid.svg`, `og-image.png`, `favicon-32.png`, `apple-touch-icon.png`
 - `assets/tools/`: `build-site.mjs`, `make-logos.mjs`, `verify-logos.mjs`, `qa-checks.mjs`
 - `_headers`, `robots.txt`, `sitemap.xml`: Cloudflare Pages configuration
+
+## Credits
+
+- Hero background photography: Photo by Rejaul Karim on Unsplash.
 
 ## How to Edit
 

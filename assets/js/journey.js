@@ -1,4 +1,4 @@
-/* Signature motion: smooth GPU-composited Dot's Journey from hero bowl 2 through Benefits stations 1-3 */
+/* Signature motion: travelling coral dot from the full stop after "call" through Benefits stations 1-3 */
 (function () {
   'use strict';
 
@@ -59,17 +59,14 @@
     animateStationStrokes(station, active);
   }
 
-  // DESKTOP (>= 900px) — pre-sampled LUT + GPU translate3d dot + live solid coral trail
+  // DESKTOP (>= 900px) — detach from full stop after "call", route strictly in empty right gutter & gap above Benefits
   mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
     var main = document.getElementById('main');
     var overlay = document.getElementById('journey-overlay');
     var railPath = document.getElementById('journey-rail-path');
     var travelDot = document.getElementById('journey-dot-el');
-    var heroDot = document.getElementById('logo-dot');
-    var heroGhost = document.getElementById('hero-dot-ghost');
-    var heroInner = document.querySelector('.hero-inner');
+    var heroDot = document.getElementById('hero-end-dot');
     var heroSection = document.querySelector('.hero');
-    var heroSvg = document.getElementById('hero-icon-svg');
     var workEl = document.getElementById('work');
     var benefitsEl = document.getElementById('benefits');
     var railWrapDesktop = document.getElementById('benefits-rail-wrap');
@@ -85,7 +82,6 @@
       !travelDot ||
       !heroDot ||
       !heroSection ||
-      !heroSvg ||
       !workEl ||
       !benefitsEl ||
       !m1 ||
@@ -97,12 +93,12 @@
 
     stations.forEach(prepareStationStrokes);
 
-    var SAMPLES = 300;
+    var SAMPLES = 360;
     var lut = [];
     var totalLen = 0;
     var startY = 0;
     var endY = 0;
-    var startScale = 1.0;
+    var startScale = 0.8;
     var endScale = 0.75; // 24px * 0.75 = 18px diameter
     var stationTriggers = [0.7, 0.85, 0.99];
     var pulsedOnce = false;
@@ -112,10 +108,31 @@
     var scrubTween = null;
     var proxy = { p: 0 };
     var trail = null;
+    var restDotDoc = null;
+
+    function measureHeroDotRest(mainRect) {
+      // Because .hero can be sticky, measure its un-scrolled resting position once at top or subtract scrollY offset
+      var heroRect = heroSection.getBoundingClientRect();
+      var dotRect = heroDot.getBoundingClientRect();
+      var heroIsStickyTop = heroRect.top <= 1 && heroRect.top >= -1;
+      var syInHero = dotRect.top + dotRect.height * 0.72 - heroRect.top;
+      var sxInMain = dotRect.left + dotRect.width / 2 - mainRect.left;
+      if (heroIsStickyTop && window.scrollY <= 4) {
+        restDotDoc = { x: sxInMain, y: syInHero };
+      } else if (!restDotDoc) {
+        restDotDoc = { x: sxInMain, y: syInHero };
+      }
+      var periodPx = Math.max(12, Math.min(24, dotRect.width * 0.85));
+      startScale = Math.max(0.65, Math.min(0.95, periodPx / 24));
+      return restDotDoc;
+    }
 
     function measurePath() {
       var mainRect = main.getBoundingClientRect();
-      var svgRect = heroSvg.getBoundingClientRect();
+      var workRect = workEl.getBoundingClientRect();
+      var workContainer = workEl.querySelector('.container');
+      var benefitsRect = benefitsEl.getBoundingClientRect();
+      var benefitsIntro = benefitsEl.querySelector('.benefits-intro');
       var s1Rect = m1.getBoundingClientRect();
       var s2Rect = m2.getBoundingClientRect();
       var s3Rect = m3.getBoundingClientRect();
@@ -124,15 +141,9 @@
       var mainH = Math.round(mainRect.height);
       overlay.setAttribute('viewBox', '0 0 ' + mainW + ' ' + mainH);
 
-      // Subtract active hero parallax transform so resizing while scrolled stays locked to resting bowl 2
-      var heroShiftY = heroInner ? Number(gsap.getProperty(heroInner, 'y')) || 0 : 0;
-
-      // Compute exact resting dot center from viewBox="56 56 208 208" (cx=200, cy=200, r=16)
-      var dotFrac = (200 - 56) / 208;
-      var sx = svgRect.left + svgRect.width * dotFrac - mainRect.left;
-      var sy = svgRect.top - heroShiftY + svgRect.height * dotFrac - mainRect.top;
-      var renderedDiameter = (svgRect.width * 32) / 208;
-      startScale = Math.max(0.75, renderedDiameter / 24);
+      var dotOrigin = measureHeroDotRest(mainRect);
+      var sx = dotOrigin.x;
+      var sy = dotOrigin.y;
 
       var railX = s1Rect.left + s1Rect.width / 2 - mainRect.left;
       var s1y = s1Rect.top + s1Rect.height / 2 - mainRect.top;
@@ -147,48 +158,50 @@
       startY = sy;
       endY = s3y;
 
-      var taglineEl = heroSection.querySelector('.hero-tagline');
-      var contentLeft = taglineEl
-        ? taglineEl.getBoundingClientRect().left - mainRect.left
-        : (mainRect.width > 1280 ? (mainRect.width - 1200) / 2 : 32);
-      var marginX = Math.max(12, contentLeft - 24);
-      var workTop = workEl.getBoundingClientRect().top - mainRect.top + 30;
-      var benefitsTop = benefitsEl.getBoundingClientRect().top - mainRect.top + 28;
-      var curveStartY = Math.max(benefitsTop - 40, workTop + 120);
-      var c1Y = curveStartY + (s1y - curveStartY) * 0.55;
-      var c2Y = curveStartY + (s1y - curveStartY) * 0.45;
+      // Right outer gutter strictly outside Work content (zero text hits!)
+      var contentRight = workContainer
+        ? workContainer.getBoundingClientRect().right - mainRect.left - 32
+        : mainW - 48;
+      var rightGutterX = Math.min(mainW - 18, contentRight + 26);
+      // Ensure rightGutterX is well past the full stop after "call"
+      rightGutterX = Math.max(sx + 48, rightGutterX);
 
-      var exitY = sy + 14;
-      var c1X = marginX + (sx - marginX) * 0.45;
+      // Avoid top-right demo card if it somehow overlaps sy
+      var demoCard = heroSection.querySelector('.hero-demo-card');
+      var turnY = sy;
+      if (demoCard && window.scrollY <= 4) {
+        var dRect = demoCard.getBoundingClientRect();
+        var demoBottom = dRect.bottom - mainRect.top;
+        if (demoBottom + 18 > sy && sy > dRect.top - mainRect.top - 16) {
+          turnY = demoBottom + 24;
+        }
+      }
+
+      // Sweep across to Benefits station rail strictly inside the empty navy band above Benefits content
+      var benefitsTop = benefitsRect.top - mainRect.top;
+      var benefitsContentTop = benefitsIntro
+        ? benefitsIntro.getBoundingClientRect().top - mainRect.top
+        : s1y;
+      var bandTop = benefitsTop + 26;
+      var bandMid = Math.max(bandTop, Math.min(benefitsContentTop - 32, (bandTop + benefitsContentTop) / 2));
+
       var d =
         'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) +
-        ' C ' + c1X.toFixed(1) + ' ' + (sy + 2).toFixed(1) +
-        ', ' + marginX.toFixed(1) + ' ' + (sy + 4).toFixed(1) +
-        ', ' + marginX.toFixed(1) + ' ' + exitY.toFixed(1) +
-        ' L ' +
-        marginX.toFixed(1) +
-        ' ' +
-        curveStartY.toFixed(1) +
-        ' C ' +
-        marginX.toFixed(1) +
-        ' ' +
-        c1Y.toFixed(1) +
-        ', ' +
-        railX.toFixed(1) +
-        ' ' +
-        c2Y.toFixed(1) +
-        ', ' +
-        railX.toFixed(1) +
-        ' ' +
-        s1y.toFixed(1) +
-        ' L ' +
-        railX.toFixed(1) +
-        ' ' +
-        s2y.toFixed(1) +
-        ' L ' +
-        railX.toFixed(1) +
-        ' ' +
-        s3y.toFixed(1);
+        ' L ' + (rightGutterX - 32).toFixed(1) + ' ' + sy.toFixed(1) +
+        ' Q ' + rightGutterX.toFixed(1) + ' ' + sy.toFixed(1) +
+        ' ' + rightGutterX.toFixed(1) + ' ' + (sy + 32).toFixed(1) +
+        ' L ' + rightGutterX.toFixed(1) + ' ' + (bandMid - 28).toFixed(1) +
+        ' Q ' + rightGutterX.toFixed(1) + ' ' + bandMid.toFixed(1) +
+        ' ' + (rightGutterX - 32).toFixed(1) + ' ' + bandMid.toFixed(1) +
+        ' L ' + (railX + 32).toFixed(1) + ' ' + bandMid.toFixed(1) +
+        ' Q ' + railX.toFixed(1) + ' ' + bandMid.toFixed(1) +
+        ' ' + railX.toFixed(1) + ' ' + Math.min(s1y, bandMid + 32).toFixed(1) +
+        ' L ' + railX.toFixed(1) + ' ' + s1y.toFixed(1) +
+        ' L ' + railX.toFixed(1) + ' ' + s2y.toFixed(1) +
+        ' L ' + railX.toFixed(1) + ' ' + s3y.toFixed(1);
+
+      // Suppress unused warning on turnY while preserving clarity
+      void turnY;
 
       railPath.setAttribute('d', d);
       if (!trail) {
@@ -201,7 +214,6 @@
       trail.setAttribute('d', d);
       totalLen = railPath.getTotalLength();
 
-      // Pre-sample monotonic-Y lookup table once (zero getPointAtLength calls during scroll)
       lut = new Array(SAMPLES + 1);
       var prevY = -Infinity;
       for (var i = 0; i <= SAMPLES; i++) {
@@ -209,7 +221,7 @@
         var pt = railPath.getPointAtLength(frac * totalLen);
         var monoY = Math.max(prevY, pt.y);
         prevY = monoY;
-        lut[i] = { x: pt.x, y: monoY };
+        lut[i] = { x: pt.x, y: monoY, len: frac * totalLen };
       }
 
       var ySpan = Math.max(1, s3y - sy);
@@ -220,25 +232,23 @@
       ];
     }
 
-    // Map scroll progress monotonically to document Y so dot never moves backward in viewport
     function sampleByProgress(p) {
       var clamped = Math.max(0, Math.min(1, p));
-      var targetY = startY + (endY - startY) * clamped;
-
+      // Use path-length progress for smooth travel across both horizontal sweeps and vertical drops
+      var targetLen = clamped * totalLen;
       var lo = 0;
       var hi = SAMPLES;
       while (hi - lo > 1) {
         var mid = (lo + hi) >> 1;
-        if (lut[mid].y < targetY) lo = mid;
+        if (lut[mid].len < targetLen) lo = mid;
         else hi = mid;
       }
-
       var a = lut[lo];
       var b = lut[hi];
-      var dy = b.y - a.y;
-      var t = dy > 0.0001 ? Math.max(0, Math.min(1, (targetY - a.y) / dy)) : 0;
+      var dl = b.len - a.len;
+      var t = dl > 0.0001 ? Math.max(0, Math.min(1, (targetLen - a.len) / dl)) : 0;
       return {
-        len: ((lo + t) / SAMPLES) * totalLen,
+        len: targetLen,
         x: a.x + (b.x - a.x) * t,
         y: a.y + (b.y - a.y) * t,
       };
@@ -282,32 +292,30 @@
       if (p <= 0.006) {
         if (dotVisible) {
           dotVisible = false;
-          delete heroDot.dataset.journeyActive;
+          heroDot.style.opacity = '';
           travelDot.style.opacity = '0';
           railPath.style.opacity = '0';
           if (trail) trail.style.opacity = '0';
-          heroDot.style.opacity = '';
-          if (heroGhost) heroGhost.classList.remove('is-visible');
         }
         return;
       }
 
       if (!dotVisible) {
         dotVisible = true;
-        heroDot.dataset.journeyActive = '1';
-        heroDot.style.opacity = '0';
-        if (heroGhost) heroGhost.classList.add('is-visible');
+        heroDot.style.opacity = '0.28';
         travelDot.style.opacity = '1';
       }
 
-      var railOp = Math.min(1, (p - 0.006) * 6);
+      var railOp = Math.min(1, (p - 0.006) * 8);
       railPath.style.opacity = railOp.toFixed(3);
 
       var pt = sampleByProgress(p);
       trail.style.opacity = '1';
       trail.style.strokeDasharray = totalLen + ' ' + totalLen;
       trail.style.strokeDashoffset = String(totalLen - pt.len);
-      var shrinkT = Math.max(0, Math.min(1, (pt.y - startY) / 220));
+
+      var yFrac = Math.max(0, Math.min(1, (pt.y - startY) / Math.max(1, endY - startY)));
+      var shrinkT = Math.max(0, Math.min(1, p * 4));
       var baseScale = startScale + (endScale - startScale) * shrinkT;
       var finalScale = baseScale * pulseScale;
 
@@ -324,11 +332,11 @@
         if (idx === 0) {
           setStationActive(station, true);
         } else {
-          setStationActive(station, p >= stationTriggers[idx] - 0.018);
+          setStationActive(station, yFrac >= stationTriggers[idx] - 0.018);
         }
       });
 
-      if (p >= 0.982) {
+      if (p >= 0.985) {
         triggerLandingPulse();
       } else if (p < 0.72) {
         pulsedOnce = false;
@@ -343,8 +351,8 @@
         p: 1,
         ease: 'none',
         scrollTrigger: {
-          trigger: heroSection,
-          start: 'top top',
+          trigger: workEl,
+          start: 'top bottom',
           endTrigger: m3,
           end: 'center 52%',
           scrub: 0.45,
@@ -372,6 +380,7 @@
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(function () {
         if (!window.matchMedia('(min-width: 900px)').matches) return;
+        restDotDoc = null;
         measurePath();
         ScrollTrigger.refresh();
         renderAt(proxy.p);
@@ -381,6 +390,7 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
         if (!window.matchMedia('(min-width: 900px)').matches) return;
+        restDotDoc = null;
         measurePath();
         renderAt(proxy.p);
       });
@@ -391,9 +401,7 @@
       window.removeEventListener('resize', onResize);
       if (scrubTween) scrubTween.kill();
       if (pulseTween) pulseTween.kill();
-      delete heroDot.dataset.journeyActive;
       heroDot.style.opacity = '';
-      if (heroGhost) heroGhost.classList.remove('is-visible');
       travelDot.style.opacity = '0';
       railPath.style.opacity = '0';
       if (trail) trail.remove();

@@ -1,20 +1,17 @@
 /* Motion-ready states and reduced-motion safety */
 
-/* Initial hidden states apply ONLY when JS loaded GSAP + ScrollTrigger */
-.js.motion-ready .hero-sub,
-.js.motion-ready .hero-tagline {
+/* Initial hidden states apply ONLY when JS loaded GSAP + ScrollTrigger and before intro completes */
+.js.motion-ready:not(.hero-intro-done) .hero-sub,
+.js.motion-ready:not(.hero-intro-done) .hero-tagline,
+.js.motion-ready:not(.hero-intro-done) .hero-demo-card,
+.js.motion-ready:not(.hero-intro-done) .hero-stats-bar {
   opacity: 0;
   transform: translateY(16px);
 }
 
-.js.motion-ready .hero-device-wrap {
+.js.motion-ready:not(.hero-intro-done) .hero-hl-line {
   opacity: 0;
-  transform: translateY(48px);
-}
-
-/* H1 words start clipped below line until intro runs */
-.js.motion-ready .hero-title .word-inner {
-  transform: translateY(110%);
+  transform: translateY(20px);
 }
 
 /* Section text reveals */
@@ -75,13 +72,14 @@
 
   .js.motion-ready .hero-sub,
   .js.motion-ready .hero-tagline,
-  .js.motion-ready .hero-device-wrap,
+  .js.motion-ready .hero-demo-card,
+  .js.motion-ready .hero-stats-bar,
+  .js.motion-ready .hero-hl-line,
   .js.motion-ready [data-reveal="fade"] {
     opacity: 1 !important;
     transform: none !important;
   }
 
-  .js.motion-ready .hero-title .word-inner,
   .js.motion-ready [data-reveal="words"] .word-inner {
     transform: none !important;
   }

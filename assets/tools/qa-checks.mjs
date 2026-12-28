@@ -124,10 +124,30 @@ const requiredStrings = [
   'What happens if I stop paying monthly maintenance?',
   'Your website stays online, but we stop making updates. Domain renewal is paid by you.',
   'We do not build online serial, payment or patient records.',
+  'Websites and Google Map setup for dental chambers',
+  'Be easy',
+  'to find.',
+  'to call',
+  'Dental chamber demo',
+  'A sample site, not a real clinic.',
+  '1–2 days',
+  'after content',
+  '2 rounds',
+  'of changes',
+  '/assets/img/hero.webp',
+  '/assets/img/hero-mobile.webp',
 ];
 for (const s of requiredStrings) {
   check(`index.html contains "${s}"`, indexHtml.includes(s));
 }
+check(
+  'Hero photo assets exist in assets/img/',
+  fs.existsSync(path.join(ROOT, 'assets/img/hero.webp')) &&
+    fs.existsSync(path.join(ROOT, 'assets/img/hero-mobile.webp'))
+);
+const readmeTxt = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+check('README credits Rejaul Karim on Unsplash', readmeTxt.includes('Photo by Rejaul Karim on Unsplash'));
+check('Hero preloads desktop and mobile photos', /rel="preload" as="image" href="\/assets\/img\/hero\.webp"/.test(indexHtml) && /rel="preload" as="image" href="\/assets\/img\/hero-mobile\.webp"/.test(indexHtml));
 check(
   'No REPLACE_WITH_SITE_URL left in index.html, robots.txt, or sitemap.xml',
   !/REPLACE_WITH_SITE_URL/.test(indexHtml + robotsTxt + sitemapXml)

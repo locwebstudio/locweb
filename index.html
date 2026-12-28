@@ -39,6 +39,8 @@
       type="font/woff2"
       crossorigin
     />
+    <link rel="preload" as="image" href="/assets/img/hero.webp" media="(min-width: 900px)" />
+    <link rel="preload" as="image" href="/assets/img/hero-mobile.webp" media="(max-width: 899px)" />
 
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/base.css" />
@@ -150,61 +152,44 @@
 
       <!-- HERO -->
       <section class="hero section-navy" aria-labelledby="hero-heading">
-        <div class="hero-mapgrid" aria-hidden="true"></div>
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <div class="hero-icon-wrap" id="hero-icon-wrap" aria-hidden="true">
-              <svg
-                class="hero-icon-svg"
-                id="hero-icon-svg"
-                viewBox="56 56 208 208"
-                width="184"
-                height="184"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs id="hero-icon-defs"></defs>
-                <circle
-                  id="hero-ripple-ring"
-                  cx="200"
-                  cy="200"
-                  r="16"
-                  fill="none"
-                  stroke="#FF6B4A"
-                  stroke-width="2"
-                  opacity="0"
-                />
-                <path
-                  id="logo-mark"
-                  d="M64 64H96V200A24 24 0 0 0 144 200V128H176V200A24 24 0 0 0 224 200V128H256V200A56 56 0 0 1 160 239.19A56 56 0 0 1 64 200Z"
-                  fill="#FFFFFF"
-                />
-                <circle
-                  id="hero-dot-ghost"
-                  class="hero-dot-ghost"
-                  cx="200"
-                  cy="200"
-                  r="16"
-                  fill="none"
-                  stroke="#FF6B4A"
-                  stroke-width="2"
-                  stroke-dasharray="4 4"
-                />
-                <circle id="logo-dot" cx="200" cy="200" r="16" fill="#FF6B4A" />
-              </svg>
-            </div>
+        <div class="hero-media" aria-hidden="true">
+          <div class="hero-photo"></div>
+          <div class="hero-overlay"></div>
+        </div>
 
-            <p class="hero-tagline">Get found. Get called.</p>
+        <div class="container hero-inner">
+          <a
+            class="hero-demo-card"
+            href="/demo/dental/"
+            aria-label="Open Sample Dental Chamber demo"
+          >
+            <img
+              class="hero-demo-thumb"
+              src="/assets/img/work/dental.webp"
+              width="390"
+              height="844"
+              alt="Preview of the Sample Dental Chamber website"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="hero-demo-body">
+              <p class="hero-demo-title">Dental chamber demo</p>
+              <p class="hero-demo-desc">
+                A sample site, not a real clinic. <span class="hero-demo-cta">Open sample</span>
+              </p>
+            </div>
+          </a>
+
+          <div class="hero-copy">
+            <p class="hero-tagline">Websites and Google Map setup for dental chambers</p>
 
             <h1 class="hero-title" id="hero-heading">
-              <span class="word-mask"><span class="word-inner">Websites</span></span>
-              <span class="word-mask"><span class="word-inner">and</span></span>
-              <span class="word-mask"><span class="word-inner">Google</span></span>
-              <span class="word-mask"><span class="word-inner">Map</span></span>
-              <span class="word-mask"><span class="word-inner">setup</span></span>
-              <span class="word-mask"><span class="word-inner">for</span></span>
-              <span class="word-mask"><span class="word-inner">dental</span></span>
-              <span class="word-mask"><span class="word-inner">chambers.</span></span>
+              <span class="hero-hl-line hero-hl-white">
+                <span class="hero-hl-seg">Be easy</span> <span class="hero-hl-seg">to find.</span>
+              </span>
+              <span class="hero-hl-line hero-hl-coral">
+                <span class="hero-hl-seg">Be easy</span> <span class="hero-hl-seg">to call<span class="hero-end-dot" id="hero-end-dot">.</span></span>
+              </span>
             </h1>
 
             <p class="hero-sub">
@@ -234,40 +219,18 @@
             </div>
           </div>
 
-          <div class="hero-visual">
-            <div class="hero-device-wrap" id="hero-device-wrap">
-              <a class="device-link" href="/demo/dental/" aria-label="Open Sample Dental Chamber demo">
-                <div class="device-frame">
-                  <div class="device-notch" aria-hidden="true"></div>
-                  <div class="mini-sample-banner" data-mini-part>Sample — Not a real clinic</div>
-                  <div class="mini-site-head" data-mini-part>
-                    <span class="mini-brand">Sample Dental Chamber</span>
-                    <span class="mini-sample-tag">Sample</span>
-                  </div>
-                  <div class="mini-hero-title" data-mini-part>Clear chamber hours and direct calling.</div>
-                  <p class="mini-hero-copy" data-mini-part>
-                    Example layout for a dental chamber site on mobile.
-                  </p>
-                  <div class="mini-actions" data-mini-part>
-                    <span class="mini-btn-wa">WhatsApp</span>
-                    <span class="mini-btn-call">Call</span>
-                  </div>
-                  <div class="mini-info-block" data-mini-part>
-                    <div class="mini-info-label">Example hours</div>
-                    <div class="mini-info-val">Sat–Thu, 4:00 PM – 9:00 PM</div>
-                  </div>
-                  <div class="mini-services" data-mini-part>
-                    <span class="mini-service-item">Scaling &amp; Polishing</span>
-                    <span class="mini-service-item">Filling</span>
-                    <span class="mini-service-item">Root Canal</span>
-                    <span class="mini-service-item">Extraction</span>
-                  </div>
-                </div>
-                <div class="device-caption">
-                  <span class="sample-dot">Sample chamber demo</span>
-                  <span>Open sample</span>
-                </div>
-              </a>
+          <div class="hero-stats-bar" aria-label="Quick facts">
+            <div class="hero-stat">
+              <p class="hero-stat-val">1–2 days</p>
+              <p class="hero-stat-label">after content</p>
+            </div>
+            <div class="hero-stat">
+              <p class="hero-stat-val">BDT 8,000</p>
+              <p class="hero-stat-label">starting price</p>
+            </div>
+            <div class="hero-stat">
+              <p class="hero-stat-val">2 rounds</p>
+              <p class="hero-stat-label">of changes</p>
             </div>
           </div>
         </div>
