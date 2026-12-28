@@ -1,4 +1,4 @@
-/* Session-once ~1.8s page-load intro: dot drop, circle photo reveal, hero line masks, CTA fade */
+/* Every-load ~1.8s page-load intro: dot drop, circle photo reveal, hero line masks, CTA fade */
 (function () {
   'use strict';
 
@@ -24,12 +24,6 @@
   var dropTl = null;
   var safetyTimer = null;
 
-  function markSeen() {
-    try {
-      window.sessionStorage.setItem('locweb_intro_seen', '1');
-    } catch (e) {}
-  }
-
   function removeOverlay() {
     if (overlay && overlay.parentNode) {
       overlay.parentNode.removeChild(overlay);
@@ -44,18 +38,22 @@
     }
   }
 
+  function onPageShow(e) {
+    if (e && e.persisted) {
+      finishClean();
+    }
+  }
+
   function detachSkipListeners() {
     window.removeEventListener('pointerdown', skipIntro, true);
     window.removeEventListener('keydown', skipIntro, true);
-    window.removeEventListener('wheel', skipIntro, true);
-    window.removeEventListener('touchstart', skipIntro, true);
     window.removeEventListener('scroll', onScrollSkip, true);
+    window.removeEventListener('pageshow', onPageShow);
   }
 
   function finishClean() {
     if (finished) return;
     finished = true;
-    markSeen();
     detachSkipListeners();
     if (safetyTimer) {
       window.clearTimeout(safetyTimer);
@@ -88,7 +86,7 @@
     finishClean();
   }
 
-  // If intro should not play (reduced motion, no GSAP, repeat visit, #section hash), finish immediately
+  // If intro should not play (reduced motion, no GSAP, back/forward, #section hash), finish immediately
   if (
     !root.classList.contains('intro-pending') ||
     !root.classList.contains('motion-ready') ||
@@ -106,17 +104,15 @@
   }
 
   var gsap = window.gsap;
-  markSeen();
 
   // Hard 2.75s internal safety net (under the 3s ceiling)
   safetyTimer = window.setTimeout(finishClean, 2750);
 
-  // Tap, key press, wheel, touch, or scroll skips immediately
+  // Only a tap or key press skips immediately; a real scroll ends it cleanly (no wheel/touchstart skip)
   window.addEventListener('pointerdown', skipIntro, { capture: true, passive: true });
   window.addEventListener('keydown', skipIntro, { capture: true, passive: true });
-  window.addEventListener('wheel', skipIntro, { capture: true, passive: true });
-  window.addEventListener('touchstart', skipIntro, { capture: true, passive: true });
   window.addEventListener('scroll', onScrollSkip, { capture: true, passive: true });
+  window.addEventListener('pageshow', onPageShow);
 
   // Size the full-viewport SVG mask in exact CSS pixels so the expanding circle is perfectly round
   var vw = Math.max(1, window.innerWidth);

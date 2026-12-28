@@ -109,12 +109,33 @@ const requiredStrings = [
   'https://www.securitydepositdeadline.bond/',
   'https://github.com/zyntaxadmin-ai/deposit-calculator',
   'https://github.com/zyntaxadmin-ai/LifeWay-',
+  'BDT 6,000',
   'BDT 8,000',
   'BDT 10,000',
+  'BDT 12,000',
   'BDT 15,000',
+  'Save BDT 2,000',
+  'Save BDT 3,000',
   'BDT 500/month',
   'BDT 800/month',
   'BDT 1,500/month',
+  'BDT 5,000',
+  'Launch offer for the first 5 chambers',
+  'In return, we ask for your honest feedback and permission to show your site as our work.',
+  'To get your chamber online.',
+  'To be set up properly on Google.',
+  'A full Bangla and English site.',
+  'Recommended',
+  'Regular price ',
+  'Offer price ',
+  'site kept running, 1 small update a month.',
+  '3 updates a month, Map profile upkeep.',
+  '6 updates a month, Map posts, monthly report.',
+  'Pay a year in advance for the price of 10 months.',
+  'Compare packages',
+  'Payment: 50% before we start, 50% before the site goes live.',
+  '2 rounds of changes are free before launch. Further rounds are charged.',
+  'launch offer',
   'Get found. Get called.',
   'Bangla and English',
   'Map on your website',
@@ -231,8 +252,15 @@ check(
   /<span class="about-accent">find<\/span>.*<span class="about-accent">call<\/span>/.test(indexHtml)
 );
 check(
-  'Intro overlay uses sessionStorage in try/catch and hard failsafe',
-  /sessionStorage\.setItem/.test(introJs) && /try\s*\{/.test(introJs) && /introOverlayFailsafe/.test(fs.readFileSync(path.join(ROOT, 'assets/css/motion.css'), 'utf8'))
+  'Intro plays on every load (no sessionStorage), skips back_forward, keeps failsafe',
+  !/sessionStorage/.test(indexHtml + introJs) &&
+    /back_forward/.test(indexHtml) &&
+    !/addEventListener\('wheel'/.test(introJs) &&
+    !/addEventListener\('touchstart'/.test(introJs) &&
+    /addEventListener\('pointerdown'/.test(introJs) &&
+    /addEventListener\('keydown'/.test(introJs) &&
+    /addEventListener\('scroll'/.test(introJs) &&
+    /introOverlayFailsafe/.test(fs.readFileSync(path.join(ROOT, 'assets/css/motion.css'), 'utf8'))
 );
 check(
   'About blur is desktop-only (no blur below 900px)',

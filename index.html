@@ -55,11 +55,16 @@
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var hash = window.location.hash;
         var hasSectionHash = hash && hash !== '#' && hash !== '#top';
-        var seen = false;
+        var isBackForward = false;
         try {
-          seen = window.sessionStorage.getItem('locweb_intro_seen') === '1';
+          var navEntries = window.performance && window.performance.getEntriesByType && window.performance.getEntriesByType('navigation');
+          if (navEntries && navEntries[0]) {
+            isBackForward = navEntries[0].type === 'back_forward';
+          } else if (window.performance && window.performance.navigation) {
+            isBackForward = window.performance.navigation.type === 2;
+          }
         } catch (e) {}
-        if (!reduced && !hasSectionHash && !seen) {
+        if (!reduced && !hasSectionHash && !isBackForward) {
           r.classList.add('intro-pending');
           window.setTimeout(function () {
             r.classList.remove('intro-pending');
@@ -268,8 +273,8 @@
               <p class="hero-stat-label">after content</p>
             </div>
             <div class="hero-stat">
-              <p class="hero-stat-val">BDT 8,000</p>
-              <p class="hero-stat-label">starting price</p>
+              <p class="hero-stat-val">BDT 6,000</p>
+              <p class="hero-stat-label">launch offer</p>
             </div>
             <div class="hero-stat">
               <p class="hero-stat-val">2 rounds</p>
@@ -669,6 +674,10 @@
               <span class="word-mask"><span class="word-inner">clear</span></span>
               <span class="word-mask"><span class="word-inner">prices</span></span>
             </h2>
+            <p class="packages-offer-title" data-reveal="fade">Launch offer for the first 5 chambers</p>
+            <p class="packages-offer-sub" data-reveal="fade">
+              In return, we ask for your honest feedback and permission to show your site as our work.
+            </p>
             <p class="packages-note" data-reveal="fade">
               Google Business Profile setup is included in Standard and Premium.
             </p>
@@ -681,8 +690,23 @@
                 <span class="tier-dot" aria-hidden="true"></span>
                 <h3 class="tier-name">Basic</h3>
               </div>
-              <p class="tier-price">BDT 8,000</p>
-              <p class="tier-maint">Then BDT 500/month after 1 free month of maintenance.</p>
+              <p class="tier-tagline">To get your chamber online.</p>
+              <div class="tier-pricing">
+                <p class="tier-price-was">
+                  <span class="sr-only">Regular price </span>
+                  <s>BDT 8,000</s>
+                </p>
+                <p class="tier-price">
+                  <span class="sr-only">Offer price </span>
+                  BDT 6,000
+                </p>
+                <p class="tier-saving">Save BDT 2,000</p>
+              </div>
+              <div class="tier-maint">
+                <p class="tier-maint-label">Monthly care</p>
+                <p>Then BDT 500/month after 1 free month: site kept running, 1 small update a month.</p>
+                <p class="tier-maint-year">1 year in advance: BDT 5,000.</p>
+              </div>
               <ul class="tier-features">
                 <li>1-page site</li>
                 <li>Call and WhatsApp buttons</li>
@@ -700,14 +724,30 @@
               </a>
             </article>
 
-            <!-- Standard -->
-            <article class="tier tier-standard" data-reveal="fade">
+            <!-- Standard (Recommended) -->
+            <article class="tier tier-standard tier-recommended" data-reveal="fade">
               <div class="tier-head">
                 <span class="tier-dot" aria-hidden="true"></span>
                 <h3 class="tier-name">Standard</h3>
+                <span class="tier-badge">Recommended</span>
               </div>
-              <p class="tier-price">BDT 10,000</p>
-              <p class="tier-maint">Then BDT 800/month after 2 free months of maintenance.</p>
+              <p class="tier-tagline">To be set up properly on Google.</p>
+              <div class="tier-pricing">
+                <p class="tier-price-was">
+                  <span class="sr-only">Regular price </span>
+                  <s>BDT 10,000</s>
+                </p>
+                <p class="tier-price">
+                  <span class="sr-only">Offer price </span>
+                  BDT 8,000
+                </p>
+                <p class="tier-saving">Save BDT 2,000</p>
+              </div>
+              <div class="tier-maint">
+                <p class="tier-maint-label">Monthly care</p>
+                <p>Then BDT 800/month after 2 free months: 3 updates a month, Map profile upkeep.</p>
+                <p class="tier-maint-year">1 year in advance: BDT 8,000.</p>
+              </div>
               <ul class="tier-features">
                 <li><span class="tier-prefix">Basic plus</span></li>
                 <li>Service page</li>
@@ -716,7 +756,8 @@
                 <li>Google Business Profile setup</li>
               </ul>
               <a
-                class="btn btn-secondary-dark btn-sm"
+                class="btn btn-primary btn-wa-primary btn-sm"
+                data-magnetic
                 href="https://wa.me/8801933048675"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -731,8 +772,23 @@
                 <span class="tier-dot" aria-hidden="true"></span>
                 <h3 class="tier-name">Premium</h3>
               </div>
-              <p class="tier-price">BDT 15,000</p>
-              <p class="tier-maint">Then BDT 1,500/month after 3 free months of maintenance.</p>
+              <p class="tier-tagline">A full Bangla and English site.</p>
+              <div class="tier-pricing">
+                <p class="tier-price-was">
+                  <span class="sr-only">Regular price </span>
+                  <s>BDT 15,000</s>
+                </p>
+                <p class="tier-price">
+                  <span class="sr-only">Offer price </span>
+                  BDT 12,000
+                </p>
+                <p class="tier-saving">Save BDT 3,000</p>
+              </div>
+              <div class="tier-maint">
+                <p class="tier-maint-label">Monthly care</p>
+                <p>Then BDT 1,500/month after 3 free months: 6 updates a month, Map posts, monthly report.</p>
+                <p class="tier-maint-year">1 year: BDT 15,000.</p>
+              </div>
               <ul class="tier-features">
                 <li><span class="tier-prefix">Standard plus</span></li>
                 <li>Bangla and English</li>
@@ -740,8 +796,7 @@
                 <li>QR card design (printing extra)</li>
               </ul>
               <a
-                class="btn btn-primary btn-wa-primary btn-sm"
-                data-magnetic
+                class="btn btn-secondary-dark btn-sm"
                 href="https://wa.me/8801933048675"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -749,6 +804,118 @@
                 Ask about Premium
               </a>
             </article>
+          </div>
+
+          <p class="packages-annual-note" data-reveal="fade">
+            Pay a year in advance for the price of 10 months.
+          </p>
+
+          <div class="compare-block" data-reveal="fade">
+            <h3 class="compare-heading">Compare packages</h3>
+            <div class="compare-table-wrap" role="region" aria-label="Package feature comparison" tabindex="0">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    <th scope="col">Basic</th>
+                    <th scope="col" class="compare-col-rec">Standard</th>
+                    <th scope="col">Premium</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1-page site</th>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td class="compare-col-rec"><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Call and WhatsApp buttons</th>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td class="compare-col-rec"><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Map on your website</th>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td class="compare-col-rec"><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Chamber hours</th>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td class="compare-col-rec"><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Service list</th>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td class="compare-col-rec"><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Service page</th>
+                    <td><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td class="compare-col-rec"><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Doctor profile</th>
+                    <td><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td class="compare-col-rec"><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Photo gallery</th>
+                    <td><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td class="compare-col-rec"><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Google Business Profile setup</th>
+                    <td><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td class="compare-col-rec"><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bangla and English</th>
+                    <td><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td class="compare-col-rec"><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">A page per service</th>
+                    <td><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td class="compare-col-rec"><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">QR card design (printing extra)</th>
+                    <td><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td class="compare-col-rec"><span class="cmp-no" aria-label="Not included">—</span></td>
+                    <td><span class="cmp-yes" aria-label="Included">Yes</span></td>
+                  </tr>
+                  <tr class="compare-divider">
+                    <th scope="row">Free care months</th>
+                    <td>1</td>
+                    <td class="compare-col-rec">2</td>
+                    <td>3</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Monthly care</th>
+                    <td>BDT 500</td>
+                    <td class="compare-col-rec">BDT 800</td>
+                    <td>BDT 1,500</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">1 year in advance</th>
+                    <td>BDT 5,000</td>
+                    <td class="compare-col-rec">BDT 8,000</td>
+                    <td>BDT 15,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="included-band" data-reveal="fade">
@@ -761,10 +928,12 @@
                 <li>Hosting</li>
                 <li>HTTPS</li>
                 <li>Mobile-friendly design</li>
-                <li>2 rounds of changes</li>
+                <li>2 free rounds of changes</li>
               </ul>
               <div class="included-notes">
                 <p><strong>Delivery:</strong> 1–2 business days after we receive all content.</p>
+                <p>Payment: 50% before we start, 50% before the site goes live.</p>
+                <p>2 rounds of changes are free before launch. Further rounds are charged.</p>
                 <p>Client pays domain renewal.</p>
                 <p>If you stop monthly maintenance, your website stays online; updates stop.</p>
                 <p>We do not build online serial, payment or patient records.</p>
@@ -820,7 +989,7 @@
               <p class="step-num">04</p>
               <h3 class="step-title">Review and launch</h3>
               <p class="step-desc">
-                Review with 2 rounds of changes, then go live on your .com with HTTPS.
+                Review with 2 free rounds of changes, then go live on your .com with HTTPS.
               </p>
             </article>
           </div>
@@ -968,7 +1137,7 @@
                 <div class="faq-answer-wrap">
                   <div class="faq-answer-inner">
                     <p class="faq-answer">
-                      Every package includes 2 rounds of changes.
+                      2 rounds of changes are free before launch. Further rounds are charged.
                     </p>
                   </div>
                 </div>

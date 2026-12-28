@@ -813,9 +813,24 @@
   }
 }
 
-/* Packages note and equal-height tiers */
-.packages-note {
+/* Packages offer header, equal-height tiers, and comparison table */
+.packages-offer-title {
   margin-top: 14px;
+  font-size: var(--text-body-lg);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.packages-offer-sub {
+  margin-top: 6px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 74ch;
+}
+
+.packages-note {
+  margin-top: 10px;
   font-size: var(--text-body);
   font-weight: 600;
   color: var(--muted);
@@ -829,17 +844,22 @@
   padding: 28px 24px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   height: 100%;
+}
+
+.tier-recommended {
+  border: 2px solid var(--coral);
+  box-shadow: 0 14px 36px rgba(15, 42, 67, 0.08);
 }
 
 @media (min-width: 900px) {
   .tier {
-    padding: 36px 30px;
+    padding: 34px 28px;
   }
 
-  .tier-premium {
-    border-color: var(--navy);
+  .tier-recommended {
+    box-shadow: 0 18px 42px rgba(15, 42, 67, 0.11);
   }
 }
 
@@ -847,6 +867,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .tier-dot {
@@ -865,6 +886,44 @@
   color: var(--navy);
 }
 
+.tier-badge {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--coral);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.tier-tagline {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--navy);
+  margin-top: -6px;
+}
+
+.tier-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tier-price-was {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tier-price-was s {
+  text-decoration-thickness: 1.5px;
+}
+
 .tier-price {
   font-size: var(--text-price);
   font-weight: 700;
@@ -874,11 +933,41 @@
   color: var(--navy);
 }
 
+.tier-saving {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: #E6F6F5;
+  color: var(--teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 .tier-maint {
-  font-size: 0.9375rem;
+  border-top: 1px solid var(--sand-rule);
+  padding-top: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--muted);
-  margin-top: -8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tier-maint-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.tier-maint-year {
+  font-weight: 700;
+  color: var(--navy);
 }
 
 .tier-features {
@@ -886,7 +975,7 @@
   flex-direction: column;
   gap: 10px;
   border-top: 1px solid var(--sand-rule);
-  padding-top: 18px;
+  padding-top: 16px;
   flex-grow: 1;
 }
 
@@ -915,7 +1004,127 @@
 
 .tier .btn {
   width: 100%;
-  margin-top: 6px;
+  margin-top: auto;
+}
+
+.packages-annual-note {
+  margin-top: 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+}
+
+/* Comparison table (fits cleanly inside 375px without page overflow) */
+.compare-block {
+  margin-top: 40px;
+}
+
+.compare-heading {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.compare-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--white);
+  border: 1.5px solid var(--sand-rule);
+  border-radius: 16px;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+  .compare-table {
+    font-size: 0.9375rem;
+  }
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 10px 6px;
+  text-align: center;
+  border-bottom: 1px solid var(--sand-rule);
+  vertical-align: middle;
+}
+
+.compare-table td {
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .compare-table th,
+  .compare-table td {
+    padding: 14px 18px;
+  }
+}
+
+.compare-table thead th {
+  font-weight: 700;
+  color: var(--navy);
+  background-color: #FBF9F6;
+  border-bottom: 1.5px solid var(--sand-rule);
+  white-space: nowrap;
+}
+
+.compare-table thead th:not(:first-child),
+.compare-table tbody td {
+  width: 20%;
+}
+
+.compare-table thead th:first-child,
+.compare-table tbody th {
+  text-align: left;
+  font-weight: 600;
+  padding-left: 10px;
+  min-width: 108px;
+}
+
+@media (min-width: 900px) {
+  .compare-table thead th:first-child,
+  .compare-table tbody th {
+    padding-left: 20px;
+    width: 40%;
+  }
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-divider th,
+.compare-divider td {
+  border-top: 2px solid var(--sand-rule);
+}
+
+.compare-col-rec {
+  background-color: rgba(255, 107, 74, 0.08);
+}
+
+.compare-table thead .compare-col-rec {
+  background-color: rgba(255, 107, 74, 0.16);
+}
+
+.cmp-yes {
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+.cmp-no {
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .included-band {

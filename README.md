@@ -86,7 +86,7 @@ The script removes white backgrounds and metadata blocks, keeps exact path and c
 ## Owner Must Confirm
 
 - **Domain ownership wording**: Current FAQ states only that `.com` domain is included for year one and renewal is paid by the client thereafter. Confirm who holds registrant ownership.
-- **Monthly maintenance scope**: Current copy uses only the word "maintenance" without specifying updates, edits, or uptime tasks.
+- **Monthly care scope**: Defined on the pricing cards (Basic: site kept running + 1 small update/month; Standard: 3 updates/month + Map profile upkeep; Premium: 6 updates/month + Map posts + monthly report; year in advance for the price of 10 months).
 - **Hosting after year one**: Confirm whether hosting is included in the monthly maintenance fee or billed separately after year one.
 - **Domain renewal price**: Confirm the renewal amount or registrar rate.
 - **Security Deposit Calculator details**: Confirm whether additional factual details should be added after reviewing the live site.
