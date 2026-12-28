@@ -1073,6 +1073,10 @@
   }
 }
 
+.about-accent {
+  color: var(--coral);
+}
+
 .about-body {
   margin-top: 22px;
   font-size: var(--text-body-lg);
@@ -1086,9 +1090,9 @@
 }
 
 .about-mark {
-  width: min(260px, 72vw);
+  width: 140px;
   height: auto;
-  opacity: 0.92;
+  opacity: 1;
 }
 
 @media (min-width: 900px) {

@@ -218,6 +218,27 @@ const taglineDeskOk = /@media\s*\(min-width:\s*900px\)\s*\{\s*\.hero-tagline\s*\
 check('Hero tagline >= 13px on phone and >= 15px on desktop', taglinePhoneOk && taglineDeskOk);
 check('Zero references to assets/aistudio in site files', !/assets\/aistudio/i.test(indexHtml + demoHtml + layoutCss + readmeTxt));
 
+const componentsCss = fs.readFileSync(path.join(ROOT, 'assets/css/components.css'), 'utf8');
+const introJs = fs.readFileSync(path.join(ROOT, 'assets/js/intro.js'), 'utf8');
+const revealJs = fs.readFileSync(path.join(ROOT, 'assets/js/reveal.js'), 'utf8');
+const aboutMarkBlock = componentsCss.match(/\.about-mark\s*\{([^}]*)\}/);
+check(
+  '.about-mark has opacity: 1 and width: 140px on mobile',
+  Boolean(aboutMarkBlock && /opacity:\s*1\b/.test(aboutMarkBlock[1]) && /width:\s*140px\b/.test(aboutMarkBlock[1]))
+);
+check(
+  'About statement highlights find and call with .about-accent',
+  /<span class="about-accent">find<\/span>.*<span class="about-accent">call<\/span>/.test(indexHtml)
+);
+check(
+  'Intro overlay uses sessionStorage in try/catch and hard failsafe',
+  /sessionStorage\.setItem/.test(introJs) && /try\s*\{/.test(introJs) && /introOverlayFailsafe/.test(fs.readFileSync(path.join(ROOT, 'assets/css/motion.css'), 'utf8'))
+);
+check(
+  'About blur is desktop-only (no blur below 900px)',
+  /isDesktop\s*\?\s*\{\s*opacity:\s*0\.2,\s*filter:\s*'blur\(6px\)'\s*\}\s*:\s*\{\s*opacity:\s*0\.2,\s*filter:\s*'none'\s*\}/s.test(revealJs)
+);
+
 // 4. Gzipped own CSS & JS size budgets
 console.log('\n--- Gzip Budgets ---');
 function gzipSize(files) {

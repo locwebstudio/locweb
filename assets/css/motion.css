@@ -1,27 +1,102 @@
-/* Motion-ready states and reduced-motion safety */
+/* Motion-ready states, intro overlay, hero masks, and reduced-motion safety */
 
-/* Initial hidden states apply ONLY when JS loaded GSAP + ScrollTrigger and before intro completes */
-.js.motion-ready:not(.hero-intro-done) .hero-sub,
-.js.motion-ready:not(.hero-intro-done) .hero-tagline,
-.js.motion-ready:not(.hero-intro-done) .hero-demo-card,
-.js.motion-ready:not(.hero-intro-done) .hero-stats-bar {
+/* Intro overlay hidden by default (no-JS, repeat visits, #section links, reduced motion) */
+.intro-overlay {
+  display: none;
+}
+
+@keyframes introOverlayFailsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+html.intro-pending .intro-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: auto;
+  animation: introOverlayFailsafe 0.25s ease 2.7s forwards;
+}
+
+html.intro-pending.intro-revealing .intro-overlay {
+  pointer-events: none;
+}
+
+.intro-mask-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.intro-logo-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.intro-logo {
+  width: 112px;
+  height: auto;
+  overflow: visible;
+}
+
+@media (min-width: 900px) {
+  .intro-logo {
+    width: 128px;
+  }
+}
+
+/* Pause CSS hero-zoom during intro so GSAP eases 1.08 -> 1 cleanly */
+html.intro-pending .hero-photo {
+  animation: none;
+  transform: scale(1.08);
+}
+
+/* Hero line mask wrapper (safe without JS; preserves descenders) */
+.hero-hl-mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+
+.hero-hl-inner {
+  display: block;
+}
+
+/* Initial hidden states apply ONLY when intro is actively pending */
+html.js.intro-pending:not(.hero-intro-done) .hero-hl-inner {
+  transform: translateY(112%);
+}
+
+html.js.intro-pending:not(.hero-intro-done) .hero-tagline,
+html.js.intro-pending:not(.hero-intro-done) .hero-sub,
+html.js.intro-pending:not(.hero-intro-done) .hero-actions,
+html.js.intro-pending:not(.hero-intro-done) .hero-demo-card,
+html.js.intro-pending:not(.hero-intro-done) .hero-stats-bar {
   opacity: 0;
   transform: translateY(16px);
 }
 
-.js.motion-ready:not(.hero-intro-done) .hero-hl-line {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
 /* Section text reveals */
 .js.motion-ready [data-reveal="words"] .word-inner {
-  transform: translateY(110%);
+  transform: translateY(112%);
 }
 
 .js.motion-ready [data-reveal="fade"] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
 }
 
 /* Hairline rule starts scaled to 0 only when motion-ready */
@@ -70,11 +145,17 @@
     transition-duration: 0.01ms !important;
   }
 
+  .intro-overlay {
+    display: none !important;
+  }
+
   .js.motion-ready .hero-sub,
   .js.motion-ready .hero-tagline,
+  .js.motion-ready .hero-actions,
   .js.motion-ready .hero-demo-card,
   .js.motion-ready .hero-stats-bar,
   .js.motion-ready .hero-hl-line,
+  .js.motion-ready .hero-hl-inner,
   .js.motion-ready [data-reveal="fade"] {
     opacity: 1 !important;
     transform: none !important;
@@ -82,6 +163,11 @@
 
   .js.motion-ready [data-reveal="words"] .word-inner {
     transform: none !important;
+  }
+
+  .js.motion-ready .about-statement .about-word {
+    opacity: 1 !important;
+    filter: none !important;
   }
 
   .js.motion-ready .sheet-rule {

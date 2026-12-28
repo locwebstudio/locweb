@@ -49,7 +49,28 @@
     <link rel="stylesheet" href="/assets/css/motion.css" />
 
     <script>
-      document.documentElement.classList.add('js');
+      (function () {
+        var r = document.documentElement;
+        r.classList.add('js');
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hash = window.location.hash;
+        var hasSectionHash = hash && hash !== '#' && hash !== '#top';
+        var seen = false;
+        try {
+          seen = window.sessionStorage.getItem('locweb_intro_seen') === '1';
+        } catch (e) {}
+        if (!reduced && !hasSectionHash && !seen) {
+          r.classList.add('intro-pending');
+          window.setTimeout(function () {
+            r.classList.remove('intro-pending');
+            r.classList.add('hero-intro-done');
+            var ov = document.getElementById('intro-overlay');
+            if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+          }, 2800);
+        } else {
+          r.classList.add('hero-intro-done');
+        }
+      })();
     </script>
 
     <script type="application/ld+json">
@@ -71,6 +92,28 @@
     </script>
   </head>
   <body id="top">
+    <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+      <svg class="intro-mask-svg" id="intro-mask-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <mask id="intro-hole-mask" maskUnits="userSpaceOnUse">
+            <rect id="intro-mask-rect" x="0" y="0" width="100%" height="100%" fill="#FFFFFF" />
+            <circle id="intro-hole-circle" cx="50%" cy="50%" r="0" fill="#000000" />
+          </mask>
+        </defs>
+        <rect id="intro-mask-fill" x="0" y="0" width="100%" height="100%" fill="#0F2A43" mask="url(#intro-hole-mask)" />
+      </svg>
+      <div class="intro-logo-wrap" id="intro-logo-wrap">
+        <svg class="intro-logo" viewBox="56 4 208 260" width="128" height="160" xmlns="http://www.w3.org/2000/svg">
+          <path
+            class="intro-logo-path"
+            d="M64 64H96V200A24 24 0 0 0 144 200V128H176V200A24 24 0 0 0 224 200V128H256V200A56 56 0 0 1 160 239.19A56 56 0 0 1 64 200Z"
+            fill="#FFFFFF"
+          />
+          <circle id="intro-logo-dot" cx="200" cy="200" r="16" fill="#FF6B4A" />
+        </svg>
+      </div>
+    </div>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="site-header">
@@ -185,10 +228,10 @@
 
             <h1 class="hero-title" id="hero-heading">
               <span class="hero-hl-line hero-hl-white">
-                <span class="hero-hl-seg">Be easy</span> <span class="hero-hl-seg">to find.</span>
+                <span class="hero-hl-mask"><span class="hero-hl-inner"><span class="hero-hl-seg">Be easy</span> <span class="hero-hl-seg">to find.</span></span></span>
               </span>
               <span class="hero-hl-line hero-hl-coral">
-                <span class="hero-hl-seg">Be easy</span> <span class="hero-hl-seg">to call<span class="hero-end-dot" id="hero-end-dot">.</span></span>
+                <span class="hero-hl-mask"><span class="hero-hl-inner"><span class="hero-hl-seg">Be easy</span> <span class="hero-hl-seg">to call<span class="hero-end-dot" id="hero-end-dot">.</span></span></span></span>
               </span>
             </h1>
 
@@ -251,7 +294,7 @@
 
           <div class="work-list" role="list">
             <!-- Row 01 -->
-            <article class="work-row is-open" data-work-item="dental" role="listitem">
+            <article class="work-row is-open" data-work-item="dental" data-reveal="fade" role="listitem">
               <button
                 class="work-row-trigger"
                 type="button"
@@ -302,7 +345,7 @@
             </article>
 
             <!-- Row 02 -->
-            <article class="work-row" data-work-item="deposit" role="listitem">
+            <article class="work-row" data-work-item="deposit" data-reveal="fade" role="listitem">
               <button
                 class="work-row-trigger"
                 type="button"
@@ -364,7 +407,7 @@
             </article>
 
             <!-- Row 03 -->
-            <article class="work-row" data-work-item="lifeline" role="listitem">
+            <article class="work-row" data-work-item="lifeline" data-reveal="fade" role="listitem">
               <button
                 class="work-row-trigger"
                 type="button"
@@ -747,14 +790,14 @@
             <div class="process-line-bg" aria-hidden="true"></div>
             <div class="process-line-fill" id="process-line-fill" aria-hidden="true"></div>
 
-            <article class="process-step is-active" data-step="1">
+            <article class="process-step is-active" data-step="1" data-reveal="fade">
               <span class="step-dot" aria-hidden="true"></span>
               <p class="step-num">01</p>
               <h3 class="step-title">Message us</h3>
               <p class="step-desc">Message us on WhatsApp to pick your package.</p>
             </article>
 
-            <article class="process-step" data-step="2">
+            <article class="process-step" data-step="2" data-reveal="fade">
               <span class="step-dot" aria-hidden="true"></span>
               <p class="step-num">02</p>
               <h3 class="step-title">Send content</h3>
@@ -763,7 +806,7 @@
               </p>
             </article>
 
-            <article class="process-step" data-step="3">
+            <article class="process-step" data-step="3" data-reveal="fade">
               <span class="step-dot" aria-hidden="true"></span>
               <p class="step-num">03</p>
               <h3 class="step-title">We build</h3>
@@ -772,7 +815,7 @@
               </p>
             </article>
 
-            <article class="process-step" data-step="4">
+            <article class="process-step" data-step="4" data-reveal="fade">
               <span class="step-dot" aria-hidden="true"></span>
               <p class="step-num">04</p>
               <h3 class="step-title">Review and launch</h3>
@@ -818,7 +861,7 @@
               <span class="word-mask"><span class="word-inner">businesses</span></span>
             </h2>
             <p class="about-statement">
-              Simple, clear websites that help patients find your chamber and call.
+              Simple, clear websites that help patients <span class="about-accent">find</span> your chamber and <span class="about-accent">call</span>.
             </p>
             <p class="about-body" data-reveal="fade">
               Locweb Studio builds websites and Google Map setups for local businesses in Bangladesh, starting with dental chambers. Every site stays focused on what visitors need on a phone: location, hours, services, and a direct button to call or message on WhatsApp.
@@ -861,7 +904,7 @@
 
           <div class="faq-content">
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" data-reveal="fade">
                 <summary class="faq-summary">
                   <span>What about my domain and renewal?</span>
                   <span class="faq-marker" aria-hidden="true"></span>
@@ -875,7 +918,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" data-reveal="fade">
                 <summary class="faq-summary">
                   <span>How long does delivery take?</span>
                   <span class="faq-marker" aria-hidden="true"></span>
@@ -889,7 +932,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" data-reveal="fade">
                 <summary class="faq-summary">
                   <span>What do I need to send?</span>
                   <span class="faq-marker" aria-hidden="true"></span>
@@ -903,7 +946,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" data-reveal="fade">
                 <summary class="faq-summary">
                   <span>Can patients book a serial online?</span>
                   <span class="faq-marker" aria-hidden="true"></span>
@@ -917,7 +960,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" data-reveal="fade">
                 <summary class="faq-summary">
                   <span>How many changes are included?</span>
                   <span class="faq-marker" aria-hidden="true"></span>
@@ -931,7 +974,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" data-reveal="fade">
                 <summary class="faq-summary">
                   <span>Will my chamber show on Google Maps?</span>
                   <span class="faq-marker" aria-hidden="true"></span>
@@ -945,7 +988,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" data-reveal="fade">
                 <summary class="faq-summary">
                   <span>What happens if I stop paying monthly maintenance?</span>
                   <span class="faq-marker" aria-hidden="true"></span>
@@ -999,7 +1042,7 @@
                 <span class="word-mask"><span class="word-inner">called.</span></span>
               </span>
             </h2>
-            <p class="contact-sub">
+            <p class="contact-sub" data-reveal="fade">
               Message Locweb Studio on WhatsApp to ask about a package or get started.
             </p>
 

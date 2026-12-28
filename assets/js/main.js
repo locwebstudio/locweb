@@ -73,11 +73,11 @@
 
       window.setTimeout(function () {
         if (!window.__locwebIntroDone) {
-          document.documentElement.classList.remove('motion-ready');
-          var mark = document.getElementById('logo-mark');
-          if (mark) mark.removeAttribute('mask');
-          var dot = document.getElementById('logo-dot');
-          if (dot) dot.removeAttribute('style');
+          document.documentElement.classList.remove('motion-ready', 'intro-pending', 'intro-revealing');
+          document.documentElement.classList.add('hero-intro-done');
+          var ov = document.getElementById('intro-overlay');
+          if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+          window.__locwebIntroDone = true;
         }
       }, 3000);
     } else {
