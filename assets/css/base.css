@@ -67,6 +67,19 @@ ol {
   list-style: none;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -150,7 +163,7 @@ ol {
 
 .section-h2 {
   font-size: var(--text-h2);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin-top: 16px;

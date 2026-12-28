@@ -48,6 +48,54 @@
     });
   }
 
+  function splitAboutWords(el) {
+    if (el.dataset.wordsSplit === '1') {
+      return Array.prototype.slice.call(el.querySelectorAll('.about-word'));
+    }
+    var raw = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!raw) return [];
+    el.dataset.wordsSplit = '1';
+    el.textContent = '';
+    var parts = raw.split(' ');
+    var spans = [];
+    parts.forEach(function (word, idx) {
+      var span = document.createElement('span');
+      span.className = 'about-word';
+      span.textContent = word;
+      el.appendChild(span);
+      spans.push(span);
+      if (idx < parts.length - 1) {
+        el.appendChild(document.createTextNode(' '));
+      }
+    });
+    return spans;
+  }
+
+  function setupAboutTagline(isDesktop) {
+    var stmt = document.querySelector('.about-statement');
+    if (!stmt) return function () {};
+    var words = splitAboutWords(stmt);
+    if (!words.length) return function () {};
+
+    gsap.set(words, { opacity: 0.3 });
+    var tween = gsap.to(words, {
+      opacity: 1,
+      ease: 'none',
+      stagger: 0.14,
+      scrollTrigger: {
+        trigger: stmt,
+        start: isDesktop ? 'top 82%' : 'top 85%',
+        end: isDesktop ? 'bottom 42%' : 'bottom 48%',
+        scrub: 0.4,
+      },
+    });
+
+    return function () {
+      tween.kill();
+      gsap.set(words, { opacity: 1 });
+    };
+  }
+
   function setupProcessLine(isDesktop) {
     var track = document.getElementById('process-track');
     var fill = document.getElementById('process-line-fill');
@@ -111,6 +159,7 @@
     setupRules();
     setupFadeReveals();
     setupProcessLine(true);
+    var cleanupAboutDesktop = setupAboutTagline(true);
 
     // Per-word reveals (max 12 words per element)
     document.querySelectorAll('[data-reveal="words"]').forEach(function (heading) {
@@ -146,6 +195,7 @@
         },
       });
     }
+    return cleanupAboutDesktop;
   });
 
   // PHONE (< 900px) — whole-block fade + 16px rise, no per-word stagger, no parallax
@@ -153,6 +203,7 @@
     setupRules();
     setupFadeReveals();
     setupProcessLine(false);
+    var cleanupAboutMobile = setupAboutTagline(false);
 
     document.querySelectorAll('[data-reveal="words"]').forEach(function (heading) {
       var words = heading.querySelectorAll('.word-inner');
@@ -173,12 +224,16 @@
         }
       );
     });
+    return cleanupAboutMobile;
   });
 
-  // REDUCED MOTION — ensure all steps active
+  // REDUCED MOTION — ensure all steps active and About statement at full opacity
   mm.add('(prefers-reduced-motion: reduce)', function () {
     document.querySelectorAll('.process-step').forEach(function (step) {
       step.classList.add('is-active');
+    });
+    document.querySelectorAll('.about-statement .about-word').forEach(function (w) {
+      gsap.set(w, { opacity: 1 });
     });
   });
 })();

@@ -152,6 +152,36 @@ check(
 check('Demo page has noindex,nofollow', /content="noindex,nofollow"/.test(demoHtml));
 check('Demo title starts with [Sample]', /<title>\[Sample\]/.test(demoHtml));
 
+// 404 page check
+const notFoundPath = path.join(ROOT, '404.html');
+const has404 = fs.existsSync(notFoundPath);
+const notFoundHtml = has404 ? fs.readFileSync(notFoundPath, 'utf8') : '';
+check('Branded 404.html exists with link home', has404 && /href="\/"/.test(notFoundHtml) && /noindex,nofollow/.test(notFoundHtml));
+
+// Typography caps across own CSS
+console.log('\n--- Typography Rules ---');
+const allCssFiles = [
+  'assets/css/tokens.css',
+  'assets/css/base.css',
+  'assets/css/layout.css',
+  'assets/css/components.css',
+  'assets/css/motion.css',
+  'assets/css/demo-dental.css',
+];
+const weightHits = [];
+const smallSizeHits = [];
+for (const f of allCssFiles) {
+  const css = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  // skip @font-face descriptor range
+  const bodyCss = css.replace(/@font-face\s*\{[^}]*\}/g, '');
+  if (/font-weight:\s*(800|900|bolder)\b/i.test(bodyCss)) weightHits.push(f);
+  if (/font-size:\s*(0?\.[0-6][0-9]*rem|0?\.7[0-4][0-9]*rem|([0-9]|10|11)(\.[0-9]+)?px)\b/i.test(bodyCss)) {
+    smallSizeHits.push(f);
+  }
+}
+check('Zero font-weight above 700 in CSS', weightHits.length === 0, weightHits.join(', '));
+check('Zero font-size below 12px in CSS', smallSizeHits.length === 0, smallSizeHits.join(', '));
+
 // 4. Gzipped own CSS & JS size budgets
 console.log('\n--- Gzip Budgets ---');
 function gzipSize(files) {

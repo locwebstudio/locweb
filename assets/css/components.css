@@ -166,7 +166,7 @@
 .mini-sample-banner {
   background-color: #0F2A43;
   color: #FFFFFF;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -187,13 +187,13 @@
 
 .mini-brand {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: #0F2A43;
   letter-spacing: -0.01em;
 }
 
 .mini-sample-tag {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: #147472;
   background-color: #E6F6F5;
@@ -203,7 +203,7 @@
 
 .mini-hero-title {
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.02em;
   color: #0F2A43;
@@ -211,7 +211,7 @@
 }
 
 .mini-hero-copy {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   color: #4A6178;
   margin-bottom: 12px;
@@ -227,8 +227,8 @@
 .mini-btn-wa {
   background-color: var(--teal);
   color: #072226;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
   text-align: center;
   padding: 8px 6px;
   border-radius: 99px;
@@ -237,7 +237,7 @@
 .mini-btn-call {
   border: 1.5px solid #0F2A43;
   color: #0F2A43;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-align: center;
   padding: 7px 6px;
@@ -252,7 +252,7 @@
 }
 
 .mini-info-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -261,7 +261,7 @@
 }
 
 .mini-info-val {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #0F2A43;
 }
@@ -273,7 +273,7 @@
 }
 
 .mini-service-item {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: #0F2A43;
   padding: 6px 8px;
@@ -354,7 +354,7 @@
   align-items: center;
   gap: 12px;
   font-size: var(--text-work);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--navy);
@@ -583,10 +583,10 @@
 
   .work-row-panel-inner,
   .work-row.is-open .work-row-panel-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: var(--gutter);
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
     overflow: visible;
     padding-bottom: 0;
   }
@@ -596,8 +596,8 @@
   }
 
   .work-links {
-    flex-direction: column;
-    gap: 2px;
+    flex-direction: row;
+    gap: 20px;
   }
 
   .work-link {
@@ -759,7 +759,7 @@
 
 .station-title {
   font-size: var(--text-h3);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--white);
   margin-bottom: 8px;
@@ -859,7 +859,7 @@
 
 .tier-name {
   font-size: var(--text-label);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--navy);
@@ -867,7 +867,7 @@
 
 .tier-price {
   font-size: var(--text-price);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
@@ -947,7 +947,7 @@
 
 .included-heading h3 {
   font-size: var(--text-h3);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--navy);
 }
 
@@ -1035,7 +1035,7 @@
 
 .step-title {
   font-size: var(--text-h3);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--white);
   margin-bottom: 8px;
 }
@@ -1056,22 +1056,29 @@
 }
 
 .about-statement {
-  font-size: 1.5rem;
+  font-size: 1.875rem;
   font-weight: 600;
-  line-height: 1.32;
-  letter-spacing: -0.015em;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
   color: var(--navy);
-  margin-top: 16px;
-  max-width: 30ch;
-  text-wrap: balance;
+  margin-top: 18px;
+  max-width: 24ch;
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .about-statement {
+    font-size: 2.25rem;
+    max-width: 26ch;
+  }
 }
 
 .about-body {
-  margin-top: 20px;
+  margin-top: 22px;
   font-size: var(--text-body-lg);
   color: var(--muted);
   max-width: 52ch;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .about-cta {
@@ -1193,7 +1200,7 @@
 
 .contact-headline {
   font-size: clamp(2.5rem, 1.4rem + 5vw, 5.25rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.03em;
   color: var(--white);

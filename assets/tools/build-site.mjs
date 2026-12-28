@@ -12,6 +12,7 @@ const DIST = path.join(ROOT, 'dist');
 
 const ITEMS = [
   'index.html',
+  '404.html',
   'demo',
   'assets',
   'favicon.svg',

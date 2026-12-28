@@ -274,12 +274,12 @@
 }
 
 .hero-title {
-  font-size: clamp(2.35rem, 1.3rem + 4.1vw, 4.7rem);
-  font-weight: 800;
-  line-height: 1.05;
+  font-size: clamp(2.35rem, 1.2rem + 3.1vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.06;
   letter-spacing: -0.03em;
   color: var(--white);
-  max-width: 15.5ch;
+  max-width: 18ch;
 }
 
 @media (max-width: 899px) {
@@ -394,8 +394,8 @@
   }
 
   .hero-title {
-    font-size: clamp(2.1rem, 1.1rem + 3.2vw, 3.65rem);
-    max-width: 17ch;
+    font-size: clamp(2.1rem, 1.1rem + 3vw, 3.65rem);
+    max-width: 18ch;
   }
 }
 
@@ -642,7 +642,11 @@
   }
 
   .faq-intro {
-    grid-column: 1 / span 4;
+    grid-column: 1 / span 5;
+  }
+
+  .faq-intro .section-h2 {
+    font-size: clamp(2rem, 1.3rem + 1.8vw, 2.75rem);
   }
 
   .faq-content {
