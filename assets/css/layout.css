@@ -246,6 +246,12 @@
   }
 }
 
+/* Keep every non-hero section stacked above the sticky hero */
+#main > section:not(.hero) {
+  position: relative;
+  z-index: 2;
+}
+
 /* Ensure Work slides smoothly over sticky hero without clipping bottom glass bar on first screen */
 #work.section-sheet {
   margin-top: 0;
@@ -333,20 +339,21 @@
 }
 
 .hero-tagline {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0.1em;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-variant-caps: all-small-caps;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   text-wrap: balance;
+  max-width: 100%;
 }
 
 @media (min-width: 900px) {
   .hero-tagline {
-    font-size: 0.8125rem;
-    letter-spacing: 0.12em;
+    font-size: 0.9375rem;
+    letter-spacing: 0.09em;
   }
 }
 
@@ -857,6 +864,8 @@
 }
 
 .site-footer {
+  position: relative;
+  z-index: 2;
   border-top: 1px solid var(--navy-rule);
   padding-top: 28px;
   padding-bottom: 40px;

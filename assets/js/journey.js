@@ -132,7 +132,6 @@
       var workRect = workEl.getBoundingClientRect();
       var workContainer = workEl.querySelector('.container');
       var benefitsRect = benefitsEl.getBoundingClientRect();
-      var benefitsIntro = benefitsEl.querySelector('.benefits-intro');
       var s1Rect = m1.getBoundingClientRect();
       var s2Rect = m2.getBoundingClientRect();
       var s3Rect = m3.getBoundingClientRect();
@@ -163,45 +162,92 @@
         ? workContainer.getBoundingClientRect().right - mainRect.left - 32
         : mainW - 48;
       var rightGutterX = Math.min(mainW - 18, contentRight + 26);
-      // Ensure rightGutterX is well past the full stop after "call"
-      rightGutterX = Math.max(sx + 48, rightGutterX);
 
-      // Avoid top-right demo card if it somehow overlaps sy
+      // Find open vertical channel to the right of hero sub/actions/stats and left of the dental demo card
+      var heroSub = heroSection.querySelector('.hero-sub');
+      var heroActions = heroSection.querySelector('.hero-actions');
+      var heroStats = heroSection.querySelector('.hero-stats-bar');
       var demoCard = heroSection.querySelector('.hero-demo-card');
-      var turnY = sy;
-      if (demoCard && window.scrollY <= 4) {
-        var dRect = demoCard.getBoundingClientRect();
-        var demoBottom = dRect.bottom - mainRect.top;
-        if (demoBottom + 18 > sy && sy > dRect.top - mainRect.top - 16) {
-          turnY = demoBottom + 24;
+
+      var leftObstructionRight = sx;
+      [heroSub, heroActions, heroStats].forEach(function (el) {
+        if (!el) return;
+        var br = el.getBoundingClientRect();
+        // Only count elements below sy that the vertical drop passes beside
+        if (br.bottom - mainRect.top > sy) {
+          leftObstructionRight = Math.max(leftObstructionRight, br.right - mainRect.left);
         }
+      });
+
+      var cardLeft = demoCard ? demoCard.getBoundingClientRect().left - mainRect.left : Infinity;
+      var channelX = Math.max(sx, leftObstructionRight + 22);
+      // Stay cleanly left of the dental demo card when there is room between subheading and card
+      if (cardLeft - 24 > leftObstructionRight + 16) {
+        channelX = Math.min(channelX, cardLeft - 24);
       }
+      channelX = Math.min(channelX, rightGutterX);
+
+      // Turn right strictly inside the empty opaque sand top padding of #work (covers sticky hero & demo card!)
+      var workTop = workRect.top - mainRect.top;
+      var workEyebrow = workEl.querySelector('.eyebrow');
+      var workEyebrowTop = workEyebrow ? workEyebrow.getBoundingClientRect().top - mainRect.top : workTop + 96;
+      var workTurnY = Math.max(workTop + 34, Math.min(workEyebrowTop - 32, (workTop + workEyebrowTop) / 2));
 
       // Sweep across to Benefits station rail strictly inside the empty navy band above Benefits content
+      // (Never measure sticky .benefits-intro — use non-sticky .benefits-grid / station 1 top!)
       var benefitsTop = benefitsRect.top - mainRect.top;
-      var benefitsContentTop = benefitsIntro
-        ? benefitsIntro.getBoundingClientRect().top - mainRect.top
-        : s1y;
+      var benefitsGrid = benefitsEl.querySelector('.benefits-grid');
+      var gridTop = benefitsGrid ? benefitsGrid.getBoundingClientRect().top - mainRect.top : s1y;
+      var station1Top = stations[0] ? stations[0].getBoundingClientRect().top - mainRect.top : s1y;
+      var benefitsContentTop = Math.min(gridTop, station1Top, s1y - 24);
       var bandTop = benefitsTop + 26;
-      var bandMid = Math.max(bandTop, Math.min(benefitsContentTop - 32, (bandTop + benefitsContentTop) / 2));
+      var bandMid = Math.max(bandTop, Math.min(benefitsContentTop - 28, (bandTop + benefitsContentTop) / 2));
+      bandMid = Math.min(bandMid, Math.max(bandTop, s1y - 32));
+      var rBand = Math.max(0, Math.min(28, s1y - bandMid, (rightGutterX - railX) / 2));
 
-      var d =
-        'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) +
-        ' L ' + (rightGutterX - 32).toFixed(1) + ' ' + sy.toFixed(1) +
-        ' Q ' + rightGutterX.toFixed(1) + ' ' + sy.toFixed(1) +
-        ' ' + rightGutterX.toFixed(1) + ' ' + (sy + 32).toFixed(1) +
-        ' L ' + rightGutterX.toFixed(1) + ' ' + (bandMid - 28).toFixed(1) +
-        ' Q ' + rightGutterX.toFixed(1) + ' ' + bandMid.toFixed(1) +
-        ' ' + (rightGutterX - 32).toFixed(1) + ' ' + bandMid.toFixed(1) +
-        ' L ' + (railX + 32).toFixed(1) + ' ' + bandMid.toFixed(1) +
-        ' Q ' + railX.toFixed(1) + ' ' + bandMid.toFixed(1) +
-        ' ' + railX.toFixed(1) + ' ' + Math.min(s1y, bandMid + 32).toFixed(1) +
-        ' L ' + railX.toFixed(1) + ' ' + s1y.toFixed(1) +
-        ' L ' + railX.toFixed(1) + ' ' + s2y.toFixed(1) +
-        ' L ' + railX.toFixed(1) + ' ' + s3y.toFixed(1);
-
-      // Suppress unused warning on turnY while preserving clarity
-      void turnY;
+      var d;
+      if (channelX < rightGutterX - 36 && Math.abs(channelX - sx) < 480) {
+        var r1 = Math.max(0, Math.min(28, (channelX - sx) / 2));
+        var r2 = 28;
+        d =
+          'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) +
+          ' L ' + (channelX - r1).toFixed(1) + ' ' + sy.toFixed(1) +
+          ' Q ' + channelX.toFixed(1) + ' ' + sy.toFixed(1) +
+          ' ' + channelX.toFixed(1) + ' ' + (sy + r1).toFixed(1) +
+          ' L ' + channelX.toFixed(1) + ' ' + (workTurnY - r2).toFixed(1) +
+          ' Q ' + channelX.toFixed(1) + ' ' + workTurnY.toFixed(1) +
+          ' ' + (channelX + r2).toFixed(1) + ' ' + workTurnY.toFixed(1) +
+          ' L ' + (rightGutterX - r2).toFixed(1) + ' ' + workTurnY.toFixed(1) +
+          ' Q ' + rightGutterX.toFixed(1) + ' ' + workTurnY.toFixed(1) +
+          ' ' + rightGutterX.toFixed(1) + ' ' + (workTurnY + r2).toFixed(1) +
+          ' L ' + rightGutterX.toFixed(1) + ' ' + (bandMid - rBand).toFixed(1) +
+          ' Q ' + rightGutterX.toFixed(1) + ' ' + bandMid.toFixed(1) +
+          ' ' + (rightGutterX - rBand).toFixed(1) + ' ' + bandMid.toFixed(1) +
+          ' L ' + (railX + rBand).toFixed(1) + ' ' + bandMid.toFixed(1) +
+          ' Q ' + railX.toFixed(1) + ' ' + bandMid.toFixed(1) +
+          ' ' + railX.toFixed(1) + ' ' + (bandMid + rBand).toFixed(1) +
+          ' L ' + railX.toFixed(1) + ' ' + s1y.toFixed(1) +
+          ' L ' + railX.toFixed(1) + ' ' + s2y.toFixed(1) +
+          ' L ' + railX.toFixed(1) + ' ' + s3y.toFixed(1);
+      } else {
+        d =
+          'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) +
+          ' L ' + sx.toFixed(1) + ' ' + (workTurnY - 28).toFixed(1) +
+          ' Q ' + sx.toFixed(1) + ' ' + workTurnY.toFixed(1) +
+          ' ' + (sx + 28).toFixed(1) + ' ' + workTurnY.toFixed(1) +
+          ' L ' + (rightGutterX - 28).toFixed(1) + ' ' + workTurnY.toFixed(1) +
+          ' Q ' + rightGutterX.toFixed(1) + ' ' + workTurnY.toFixed(1) +
+          ' ' + rightGutterX.toFixed(1) + ' ' + (workTurnY + 28).toFixed(1) +
+          ' L ' + rightGutterX.toFixed(1) + ' ' + (bandMid - rBand).toFixed(1) +
+          ' Q ' + rightGutterX.toFixed(1) + ' ' + bandMid.toFixed(1) +
+          ' ' + (rightGutterX - rBand).toFixed(1) + ' ' + bandMid.toFixed(1) +
+          ' L ' + (railX + rBand).toFixed(1) + ' ' + bandMid.toFixed(1) +
+          ' Q ' + railX.toFixed(1) + ' ' + bandMid.toFixed(1) +
+          ' ' + railX.toFixed(1) + ' ' + (bandMid + rBand).toFixed(1) +
+          ' L ' + railX.toFixed(1) + ' ' + s1y.toFixed(1) +
+          ' L ' + railX.toFixed(1) + ' ' + s2y.toFixed(1) +
+          ' L ' + railX.toFixed(1) + ' ' + s3y.toFixed(1);
+      }
 
       railPath.setAttribute('d', d);
       if (!trail) {

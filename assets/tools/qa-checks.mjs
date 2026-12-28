@@ -202,6 +202,22 @@ for (const f of allCssFiles) {
 check('Zero font-weight above 700 in CSS', weightHits.length === 0, weightHits.join(', '));
 check('Zero font-size below 12px in CSS', smallSizeHits.length === 0, smallSizeHits.join(', '));
 
+// Stacking & hero tagline checks
+const layoutCss = fs.readFileSync(path.join(ROOT, 'assets/css/layout.css'), 'utf8');
+check(
+  'Non-hero sections stack above sticky hero',
+  /#main\s*>\s*section:not\(\.hero\)\s*\{[^}]*position:\s*relative[^}]*z-index:\s*2/s.test(layoutCss)
+);
+check(
+  'Footer stacks above sticky hero',
+  /\.site-footer\s*\{[^}]*position:\s*relative[^}]*z-index:\s*2/s.test(layoutCss)
+);
+const taglineBlock = layoutCss.match(/\.hero-tagline\s*\{([^}]*)\}/);
+const taglinePhoneOk = Boolean(taglineBlock && /font-size:\s*(0\.8125rem|0\.8[5-9]\d*rem|0\.9\d*rem|1\d*rem|1[3-9]px)/i.test(taglineBlock[1]));
+const taglineDeskOk = /@media\s*\(min-width:\s*900px\)\s*\{\s*\.hero-tagline\s*\{[^}]*font-size:\s*(0\.9375rem|0\.9[4-9]\d*rem|1\d*rem|1[5-9]px)/i.test(layoutCss);
+check('Hero tagline >= 13px on phone and >= 15px on desktop', taglinePhoneOk && taglineDeskOk);
+check('Zero references to assets/aistudio in site files', !/assets\/aistudio/i.test(indexHtml + demoHtml + layoutCss + readmeTxt));
+
 // 4. Gzipped own CSS & JS size budgets
 console.log('\n--- Gzip Budgets ---');
 function gzipSize(files) {
