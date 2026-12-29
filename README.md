@@ -12,8 +12,10 @@ Static portfolio website for Locweb Studio. Plain HTML, CSS, and vanilla JavaScr
 
 - `index.html`: main single-page studio site (`#top`, `#work`, `#benefits`, `#packages`, `#process`, `#about`, `#faq`, `#contact`)
 - `404.html`: branded not-found page (`noindex,nofollow`)
-- `demo/dental/index.html`: redesigned sample dental chamber demo (`noindex,nofollow`)
-- `demo/dental/services/index.html`: sample dental chamber services detail page (`noindex,nofollow`)
+- `demo/dental/index.html`: sample dental chamber demo home page, English (`noindex,nofollow`)
+- `demo/dental/services/index.html`: sample dental chamber 8-service detail page, English (`noindex,nofollow`)
+- `demo/dental/bn/index.html`: sample dental chamber demo home page, Bangla (`lang="bn"`, `noindex,nofollow`)
+- `demo/dental/bn/services/index.html`: sample dental chamber 8-service detail page, Bangla (`lang="bn"`, `noindex,nofollow`)
 - `favicon.svg`: exact `locweb-icon.svg` copy with white background tile
 - `assets/css/`: `tokens.css`, `base.css`, `layout.css`, `components.css`, `motion.css`, `demo-dental.css`
 - `assets/js/`: `config.js`, `main.js`, `intro.js`, `reveal.js`, `work.js`, `journey.js`, `interactions.js`, `demo-dental.js`
@@ -88,7 +90,28 @@ The script removes white backgrounds and metadata blocks, keeps exact path and c
 - Package feature wording and `Included in every package` notes.
 - Process step wording and FAQ answers.
 - About section statement and paragraph.
-- Sample Dental Chamber copy on `/demo/dental/`.
+- Sample Dental Chamber copy on `/demo/dental/`, `/demo/dental/services/`, `/demo/dental/bn/`, and `/demo/dental/bn/services/`.
+
+## Dental Chamber Demo (`/demo/dental/`)
+
+The dental demo is a self-contained static sub-site in English and Bangla (`hreflang` linked, sharing `assets/css/demo-dental.css` and `assets/js/demo-dental.js`).
+
+### Single config & `DEMO_MODE`
+
+All contact links, WhatsApp messages, Google Maps directions, Facebook URL, and `Asia/Dhaka` visiting hours live in `CHAMBER_CONFIG` at the top of `assets/js/demo-dental.js`:
+
+- While `DEMO_MODE: true`, clicking Call, WhatsApp, Get directions, or Facebook intercepts navigation and opens `#sample-dialog`.
+- Set `DEMO_MODE: false` after replacing placeholders to make every `tel:`, `wa.me`, Maps, and Facebook anchor work natively with no other code changes.
+
+### Handing the demo to a real clinic
+
+1. Replace all placeholder details (`01XXXXXXXXX`, `৳ XXX`, `Dr. Your Name`, `A-XXXXX`, `Your chamber address here`, `Near ___, ___ Road`) across all four HTML files and inside `CHAMBER_CONFIG` in `assets/js/demo-dental.js`.
+2. Replace the 5 stock photos in `assets/img/demo/dental/` and the doctor illustration placeholder with real, consented clinic photos.
+3. Add verified patient reviews or links to the clinic’s real Google/Facebook page in `#reviews`.
+4. Remove the `SAMPLE: Locweb Studio demo. Not a real clinic.` banner, `<aside class="d-studio-band">`, `<dialog id="sample-dialog">`, and `noindex,nofollow`, then uncomment the `Dentist` JSON-LD template in `<head>`.
+5. Set `DEMO_MODE: false` in `assets/js/demo-dental.js`.
+6. **CSP note for Bangla font (`Hind Siliguri`):** The root `_headers` file currently sets `style-src 'self' 'unsafe-inline'; font-src 'self'`, which blocks `fonts.googleapis.com` / `fonts.gstatic.com` in production Cloudflare Workers. Either allow those origins for `/demo/dental/*` in `_headers` or self-host `Hind Siliguri` under `assets/fonts/`.
+7. **QA script note:** The existing `assets/tools/qa-checks.mjs` checks for zero Bengali characters and zero `৳` symbols across the repo, so it will intentionally flag `/demo/dental/` once the Bangla pages and `৳ XXX` fee placeholders are present.
 
 ## Owner Must Confirm
 
