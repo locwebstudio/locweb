@@ -11,15 +11,16 @@ Static portfolio website for Locweb Studio. Plain HTML, CSS, and vanilla JavaScr
 ## Project Structure
 
 - `index.html`: main single-page studio site (`#top`, `#work`, `#benefits`, `#packages`, `#process`, `#about`, `#faq`, `#contact`)
+- `404.html`: branded not-found page (`noindex,nofollow`)
 - `demo/dental/index.html`: unmistakable sample dental chamber demo (`noindex,nofollow`)
 - `favicon.svg`: exact `locweb-icon.svg` copy with white background tile
 - `assets/css/`: `tokens.css`, `base.css`, `layout.css`, `components.css`, `motion.css`, `demo-dental.css`
 - `assets/js/`: `config.js`, `main.js`, `intro.js`, `reveal.js`, `work.js`, `journey.js`, `interactions.js`, `demo-dental.js`
-- `assets/img/source/`: original icon SVG and supplied PNG preview references
+- `assets/img/source/`: original icon SVG and supplied PNG preview references (excluded from `dist/`)
 - `assets/img/work/`: compressed WebP work screenshots (`dental.webp`, `deposit.webp`, `lifeline.webp`)
 - `assets/img/`: `hero.webp`, `hero-mobile.webp`, derived transparent and reversed SVGs, `mapgrid.svg`, `og-image.png`, `favicon-32.png`, `apple-touch-icon.png`
-- `assets/tools/`: `build-site.mjs`, `make-logos.mjs`, `verify-logos.mjs`, `qa-checks.mjs`
-- `_headers`, `robots.txt`, `sitemap.xml`: Cloudflare Pages configuration
+- `assets/tools/`: `build-site.mjs`, `make-logos.mjs`, `verify-logos.mjs`, `qa-checks.mjs` (excluded from `dist/`)
+- `wrangler.jsonc`, `_headers`, `robots.txt`, `sitemap.xml`: Cloudflare Worker static assets configuration
 
 ## Credits
 
@@ -58,12 +59,12 @@ node assets/tools/verify-logos.mjs
 
 The script removes white backgrounds and metadata blocks, keeps exact path and circle geometry, generates reversed white-on-navy variants, and copies `locweb-icon.svg` to `favicon.svg`.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare Workers
 
-1. Connect this repository to Cloudflare Pages.
-2. Set the **Build command** to: `node assets/tools/build-site.mjs`
-3. Set the **Build output directory** to: `dist`
-4. The build script copies only `index.html`, `demo/`, `assets/` (excluding `assets/tools` and `assets/img/source`), `favicon.svg`, `_headers`, `robots.txt`, and `sitemap.xml`.
+1. Connect this repository to the Cloudflare Worker named `locweb` (configured in `wrangler.jsonc` with `"assets": { "directory": "./dist", "not_found_handling": "404-page" }`).
+2. Keep the **Build command** set to `npm run build`, which runs `node assets/tools/build-site.mjs` (do not run `vite build` for deployment).
+3. The build script outputs only `index.html`, `404.html`, `demo/`, `assets/` (excluding `assets/tools` and `assets/img/source`), `favicon.svg`, `_headers`, `robots.txt`, and `sitemap.xml` into `dist/`.
+4. Run `npm run build && node assets/tools/qa-checks.mjs` before deploying, or deploy directly with `npx wrangler deploy`.
 
 ## Decisions
 

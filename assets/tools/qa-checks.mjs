@@ -199,6 +199,32 @@ const has404 = fs.existsSync(notFoundPath);
 const notFoundHtml = has404 ? fs.readFileSync(notFoundPath, 'utf8') : '';
 check('Branded 404.html exists with link home', has404 && /href="\/"/.test(notFoundHtml) && /noindex,nofollow/.test(notFoundHtml));
 
+// Deployment config checks (Cloudflare Worker "locweb")
+console.log('\n--- Deploy Config & Dist Output ---');
+const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+check(
+  'package.json build script runs node assets/tools/build-site.mjs',
+  pkgJson.scripts?.build === 'node assets/tools/build-site.mjs'
+);
+const wranglerPath = path.join(ROOT, 'wrangler.jsonc');
+const hasWrangler = fs.existsSync(wranglerPath);
+const wranglerRaw = hasWrangler ? fs.readFileSync(wranglerPath, 'utf8') : '';
+check(
+  'wrangler.jsonc configures locweb worker with ./dist and 404-page handling',
+  hasWrangler &&
+    /"name"\s*:\s*"locweb"/.test(wranglerRaw) &&
+    /"compatibility_date"\s*:\s*"2026-12-01"/.test(wranglerRaw) &&
+    /"directory"\s*:\s*"\.\/dist"/.test(wranglerRaw) &&
+    /"not_found_handling"\s*:\s*"404-page"/.test(wranglerRaw)
+);
+const distDir = path.join(ROOT, 'dist');
+if (fs.existsSync(distDir)) {
+  check('dist/ contains 404.html', fs.existsSync(path.join(distDir, '404.html')));
+  check('dist/ contains _headers', fs.existsSync(path.join(distDir, '_headers')));
+  check('dist/ excludes assets/tools', !fs.existsSync(path.join(distDir, 'assets/tools')));
+  check('dist/ excludes assets/img/source', !fs.existsSync(path.join(distDir, 'assets/img/source')));
+}
+
 // Typography caps across own CSS
 console.log('\n--- Typography Rules ---');
 const allCssFiles = [
