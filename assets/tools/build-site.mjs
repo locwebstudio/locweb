@@ -59,4 +59,21 @@ for (const rel of ITEMS) {
   copyEntry(src, path.join(DIST, rel));
 }
 
+const REQUIRED_DIST = [
+  '404.html',
+  '_headers',
+  'demo/dental/index.html',
+  'demo/dental/services/index.html',
+  'assets/img/demo/dental/hero.webp',
+  'assets/img/demo/dental/room.webp',
+  'assets/img/demo/dental/checkup.webp',
+  'assets/img/demo/dental/treatment.webp',
+  'assets/img/demo/dental/tools.webp',
+];
+for (const rel of REQUIRED_DIST) {
+  if (!fs.existsSync(path.join(DIST, rel))) {
+    throw new Error(`Expected built output missing: dist/${rel}`);
+  }
+}
+
 console.log(`Built static site into dist/ (${fileCount} files).`);

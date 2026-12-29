@@ -46,9 +46,15 @@ const pairs = [
   ['Navy on Sand', '#0F2A43', '#F6F3EE', 4.5],
   ['Muted on Sand', '#4A6178', '#F6F3EE', 4.5],
   ['Muted on White', '#4A6178', '#FFFFFF', 4.5],
-  ['Demo Dark Ink on Teal btn', '#072226', '#1FA3A0', 4.5],
-  ['Demo Teal-Dark on White', '#147472', '#FFFFFF', 4.5],
-  ['Demo Teal-Dark on Tint', '#147472', '#F4F9F9', 4.5],
+  ['Demo White on Teal #0E7C7B', '#FFFFFF', '#0E7C7B', 4.5],
+  ['Demo White on Teal-Dark #0A6261', '#FFFFFF', '#0A6261', 4.5],
+  ['Demo Ink on White', '#102A2E', '#FFFFFF', 4.5],
+  ['Demo Muted on White', '#456066', '#FFFFFF', 4.5],
+  ['Demo Muted on Tint', '#456066', '#F3F8F8', 4.5],
+  ['Demo Teal-Dark on Soft', '#0A6261', '#E7F4F4', 4.5],
+  ['Demo Open-Ink on Open-Bg', '#0F5E3F', '#E6F6EE', 4.5],
+  ['Demo Closed-Ink on Closed-Bg', '#634620', '#F6EFE4', 4.5],
+  ['Demo White on Banner #0B3338', '#FFFFFF', '#0B3338', 4.5],
 ];
 for (const [name, fg, bg, min] of pairs) {
   const ratio = contrast(fg, bg);
@@ -175,10 +181,11 @@ check(
 );
 check('robots.txt points to https://locwebstudio.bond/sitemap.xml', robotsTxt.includes('Sitemap: https://locwebstudio.bond/sitemap.xml'));
 check('sitemap.xml points to https://locwebstudio.bond/', sitemapXml.includes('<loc>https://locwebstudio.bond/</loc>'));
-check('Zero query params on wa.me link', !/wa\.me\/8801933048675\?/.test(indexHtml + demoHtml));
+check('Zero query params on wa.me link in index.html', !/wa\.me\/8801933048675\?/.test(indexHtml));
 
 // External anchors must have rel="noopener noreferrer"
-const extAnchors = [...(indexHtml + demoHtml).matchAll(/<a\b[^>]*href="https?:\/\/[^"]*"[^>]*>/gi)];
+const demoServicesHtml = fs.readFileSync(path.join(ROOT, 'demo/dental/services/index.html'), 'utf8');
+const extAnchors = [...(indexHtml + demoHtml + demoServicesHtml).matchAll(/<a\b[^>]*href="https?:\/\/[^"]*"[^>]*>/gi)];
 const missingRel = extAnchors.filter((m) => !/rel="noopener noreferrer"/.test(m[0]));
 check('All external links have rel="noopener noreferrer"', missingRel.length === 0, `${extAnchors.length} checked`);
 
@@ -189,9 +196,52 @@ check(
   Boolean(liMatch && /\bhidden\b/.test(liMatch[0]) && !/\bhref=/.test(liMatch[0]))
 );
 
-// Demo robots noindex
-check('Demo page has noindex,nofollow', /content="noindex,nofollow"/.test(demoHtml));
-check('Demo title starts with [Sample]', /<title>\[Sample\]/.test(demoHtml));
+// Demo pages checks
+const demoSampleWa = 'https://wa.me/8801933048675?text=I%20want%20a%20website%20like%20your%20dental%20sample';
+check('Demo home has noindex,nofollow', /content="noindex,nofollow"/.test(demoHtml));
+check('Demo services page has noindex,nofollow', /content="noindex,nofollow"/.test(demoServicesHtml));
+check('Demo title starts with [Sample]', /<title>\[Sample\]/.test(demoHtml) && /<title>\[Sample\]/.test(demoServicesHtml));
+check(
+  'Demo banner text matches on both pages',
+  demoHtml.includes('SAMPLE: Locweb Studio demo. Not a real clinic.') &&
+    demoServicesHtml.includes('SAMPLE: Locweb Studio demo. Not a real clinic.')
+);
+check(
+  'Demo home has required sections, doctor placeholder, address, Dhaka badge, and sticky mobile bar',
+  demoHtml.includes('Dr. Your Name, BDS') &&
+    demoHtml.includes('Your chamber address here') &&
+    demoHtml.includes('data-open-badge') &&
+    demoHtml.includes('/demo/dental/services/') &&
+    demoHtml.includes('d-mobile-bar')
+);
+check(
+  'Demo dialog and prefilled WhatsApp link present on both pages',
+  demoHtml.includes('This is a sample. Want a site like this for your chamber?') &&
+    demoServicesHtml.includes('This is a sample. Want a site like this for your chamber?') &&
+    demoHtml.includes(demoSampleWa) &&
+    demoServicesHtml.includes(demoSampleWa)
+);
+check(
+  'Demo JS calculates open/closed status in Asia/Dhaka',
+  fs.readFileSync(path.join(ROOT, 'assets/js/demo-dental.js'), 'utf8').includes('Asia/Dhaka')
+);
+check(
+  'Demo pages contain zero invented ratings, prices, or awards',
+  !/\b(BDT|reviews|ratings?|awards?|stars?)\b|\b(google|patient|customer)\s+review\b|\u09F3|\u2605|5\.0/i.test(
+    demoHtml.replace(/<[^>]+>/g, ' ') + demoServicesHtml.replace(/<[^>]+>/g, ' ')
+  )
+);
+const demoPhotos = ['hero.webp', 'room.webp', 'checkup.webp', 'treatment.webp', 'tools.webp'];
+for (const photo of demoPhotos) {
+  const p = path.join(ROOT, 'assets/img/demo/dental', photo);
+  const exists = fs.existsSync(p);
+  const size = exists ? fs.statSync(p).size : 0;
+  check(`Demo photo ${photo} exists and is < 150 KB`, exists && size > 0 && size < 153600, `${(size / 1024).toFixed(1)} KB`);
+}
+check(
+  'README credits all demo dental photographers',
+  readmeTxt.includes('Ozkan Guner') && readmeTxt.includes('Shedrack Salami') && readmeTxt.includes('Erfan Amiri')
+);
 
 // 404 page check
 const notFoundPath = path.join(ROOT, '404.html');
@@ -221,6 +271,11 @@ const distDir = path.join(ROOT, 'dist');
 if (fs.existsSync(distDir)) {
   check('dist/ contains 404.html', fs.existsSync(path.join(distDir, '404.html')));
   check('dist/ contains _headers', fs.existsSync(path.join(distDir, '_headers')));
+  check('dist/ contains demo/dental/index.html', fs.existsSync(path.join(distDir, 'demo/dental/index.html')));
+  check('dist/ contains demo/dental/services/index.html', fs.existsSync(path.join(distDir, 'demo/dental/services/index.html')));
+  for (const photo of demoPhotos) {
+    check(`dist/ contains assets/img/demo/dental/${photo}`, fs.existsSync(path.join(distDir, 'assets/img/demo/dental', photo)));
+  }
   check('dist/ excludes assets/tools', !fs.existsSync(path.join(distDir, 'assets/tools')));
   check('dist/ excludes assets/img/source', !fs.existsSync(path.join(distDir, 'assets/img/source')));
 }

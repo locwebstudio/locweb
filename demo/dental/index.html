@@ -6,10 +6,10 @@
     <title>[Sample] Sample Dental Chamber | Demo</title>
     <meta
       name="description"
-      content="Sample dental chamber website demo by Locweb Studio. Invented placeholder content only. Not a real clinic."
+      content="Sample dental chamber website demo by Locweb Studio. Placeholder content only. Not a real clinic."
     />
     <meta name="robots" content="noindex,nofollow" />
-    <meta name="theme-color" content="#0F2A43" />
+    <meta name="theme-color" content="#0B3338" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
@@ -19,191 +19,419 @@
       type="font/woff2"
       crossorigin
     />
-
-    <link rel="stylesheet" href="/assets/css/tokens.css" />
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/layout.css" />
-    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="preload" as="image" href="/assets/img/demo/dental/hero.webp" />
     <link rel="stylesheet" href="/assets/css/demo-dental.css" />
   </head>
-  <body class="demo-body">
-    <a class="skip-link" href="#demo-main">Skip to content</a>
+  <body class="d-body" id="top">
+    <a class="d-skip" href="#main">Skip to content</a>
 
-    <!-- Non-dismissible sticky sample banner -->
-    <div class="demo-banner" role="region" aria-label="Sample site notice">
-      SAMPLE — Locweb Studio demo. Not a real clinic.
+    <div class="d-banner" role="region" aria-label="Sample site notice">
+      SAMPLE: Locweb Studio demo. Not a real clinic.
     </div>
 
-    <header class="demo-header">
-      <div class="container demo-header-inner">
-        <a class="demo-brand" href="#top">Sample Dental Chamber</a>
-        <nav class="demo-nav" aria-label="Sample chamber navigation">
+    <header class="d-header">
+      <div class="d-container d-header-inner">
+        <a class="d-brand" href="/demo/dental/">Sample Dental Chamber</a>
+        <nav class="d-nav" aria-label="Primary navigation">
           <a href="#services">Services</a>
           <a href="#doctor">Doctor</a>
-          <a href="#gallery">Photos</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#faq">FAQ</a>
           <a href="#location">Location</a>
         </nav>
-        <span class="demo-badge">Sample</span>
+        <button class="d-btn d-btn-primary d-btn-header" type="button" data-sample-action>
+          Call
+        </button>
       </div>
     </header>
 
-    <main id="demo-main">
-      <!-- Hero -->
-      <section class="demo-hero">
-        <div class="container demo-hero-grid">
-          <div data-demo-reveal>
-            <span class="demo-badge">Sample chamber layout</span>
-            <h1 class="demo-h1">Sample Dental Chamber</h1>
-            <p class="demo-lead">
-              Example homepage showing how a Standard package website presents hours, services, doctor details, and direct calling on a phone.
+    <main id="main">
+      <!-- Full photo hero -->
+      <section class="d-hero" aria-labelledby="hero-title">
+        <img
+          class="d-hero-img"
+          src="/assets/img/demo/dental/hero.webp"
+          width="1600"
+          height="1067"
+          alt="Bright dental treatment room with a blue examination chair and overhead light"
+          fetchpriority="high"
+        />
+        <div class="d-hero-scrim" aria-hidden="true"></div>
+        <div class="d-container d-hero-inner">
+          <div class="d-hero-copy">
+            <div class="d-status-row">
+              <span class="d-status-badge" data-open-badge role="status" aria-live="polite">
+                Closed now
+              </span>
+              <span class="d-status-note">Sat–Thu, 4:00–9:00 PM · Friday closed</span>
+            </div>
+            <h1 class="d-h1" id="hero-title">Calm, careful dental care</h1>
+            <p class="d-hero-sub">
+              Clear explanations before treatment, a clean chamber, and direct calling when you need to visit.
             </p>
-            <div class="demo-btn-row">
-              <a class="demo-btn-wa" href="#" aria-disabled="true" data-sample-btn>WhatsApp</a>
-              <a class="demo-btn-call" href="#" aria-disabled="true" data-sample-btn>Call 01XXXXXXXXX</a>
+            <div class="d-hero-actions">
+              <button class="d-btn d-btn-primary d-btn-lg" type="button" data-sample-action>
+                Call chamber
+              </button>
+              <button class="d-btn d-btn-outline-light d-btn-lg" type="button" data-sample-action>
+                WhatsApp
+              </button>
             </div>
-          </div>
-
-          <div class="demo-hours-card" data-demo-reveal>
-            <p class="demo-label">Example hours</p>
-            <div class="demo-hours-list">
-              <div class="demo-hours-row">
-                <span class="demo-hours-day">Saturday – Thursday</span>
-                <span class="demo-hours-time">4:00 PM – 9:00 PM</span>
-              </div>
-              <div class="demo-hours-row">
-                <span class="demo-hours-day">Friday</span>
-                <span class="demo-hours-time">Closed</span>
-              </div>
-              <div class="demo-hours-row">
-                <span class="demo-hours-day">Phone</span>
-                <span class="demo-hours-time">01XXXXXXXXX</span>
-              </div>
-            </div>
+            <p class="d-hero-meta">Sample phone: 01XXXXXXXXX · Dhaka time (BST)</p>
           </div>
         </div>
       </section>
 
-      <!-- Services -->
-      <section class="demo-section demo-section-tint" id="services">
-        <div class="container">
-          <p class="demo-label">Example services</p>
-          <h2 class="demo-h2">Common chamber treatments</h2>
-
-          <ul class="demo-services-list" data-demo-reveal>
-            <li class="demo-service-row">
-              <span class="demo-service-name">Scaling and polishing</span>
-              <span class="demo-service-note">Example service</span>
-            </li>
-            <li class="demo-service-row">
-              <span class="demo-service-name">Filling</span>
-              <span class="demo-service-note">Example service</span>
-            </li>
-            <li class="demo-service-row">
-              <span class="demo-service-name">Root canal treatment</span>
-              <span class="demo-service-note">Example service</span>
-            </li>
-            <li class="demo-service-row">
-              <span class="demo-service-name">Extraction</span>
-              <span class="demo-service-note">Example service</span>
-            </li>
-            <li class="demo-service-row">
-              <span class="demo-service-name">Braces consultation</span>
-              <span class="demo-service-note">Example service</span>
-            </li>
-          </ul>
-
-          <div class="demo-service-detail" data-demo-reveal>
-            <p class="demo-label">Service page preview</p>
-            <h3>Scaling and polishing</h3>
-            <p>
-              In a real Standard package site, this section explains the treatment in plain language so patients know what to expect before calling the chamber. No online serial or payment forms are included.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Doctor profile -->
-      <section class="demo-section" id="doctor">
-        <div class="container">
-          <div class="demo-doctor" data-demo-reveal>
-            <div class="demo-avatar" aria-hidden="true">DS</div>
+      <!-- Service cards -->
+      <section class="d-section d-section-tint" id="services" aria-labelledby="services-title">
+        <div class="d-container">
+          <div class="d-section-head">
             <div>
-              <p class="demo-label">Sample doctor profile</p>
-              <h2 class="demo-doctor-name">Dr. Sample Name</h2>
-              <p class="demo-doctor-bio">
-                Placeholder doctor biography. On a live chamber website, this space displays the real doctor photo, qualifications, and visiting schedule provided by the clinic.
+              <p class="d-kicker">Services</p>
+              <h2 class="d-h2" id="services-title">Dental care at the chamber</h2>
+              <p class="d-section-lead">
+                Every visit starts with a plain-language conversation so you know what to expect.
               </p>
+            </div>
+            <a class="d-text-link" href="/demo/dental/services/">All services</a>
+          </div>
+
+          <div class="d-services-grid">
+            <a class="d-service-card" href="/demo/dental/services/#scaling" data-d-reveal>
+              <div class="d-service-media">
+                <img
+                  src="/assets/img/demo/dental/checkup.webp"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  alt="Dentist wearing gloves performing an ultrasonic dental cleaning checkup"
+                />
+              </div>
+              <div class="d-service-body">
+                <h3 class="d-service-title">Scaling and checkup</h3>
+                <p class="d-service-desc">
+                  Routine oral examinations, gentle plaque removal, and polishing for healthier gums.
+                </p>
+                <span class="d-service-more">Read details</span>
+              </div>
+            </a>
+
+            <a class="d-service-card" href="/demo/dental/services/#treatment" data-d-reveal>
+              <div class="d-service-media">
+                <img
+                  src="/assets/img/demo/dental/treatment.webp"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  alt="Patient wearing protective eyewear during a clinical dental procedure"
+                />
+              </div>
+              <div class="d-service-body">
+                <h3 class="d-service-title">Clinical treatments</h3>
+                <p class="d-service-desc">
+                  Tooth-coloured care and cosmetic procedures explained step by step before starting.
+                </p>
+                <span class="d-service-more">Read details</span>
+              </div>
+            </a>
+
+            <a class="d-service-card" href="/demo/dental/services/#hygiene" data-d-reveal>
+              <div class="d-service-media">
+                <img
+                  src="/assets/img/demo/dental/tools.webp"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  alt="Clean stainless steel dental instruments arranged neatly on a light surface"
+                />
+              </div>
+              <div class="d-service-body">
+                <h3 class="d-service-title">Prepared instruments</h3>
+                <p class="d-service-desc">
+                  Careful instrument preparation and clean tray setup before every patient sits down.
+                </p>
+                <span class="d-service-more">Read details</span>
+              </div>
+            </a>
+
+            <a class="d-service-card" href="/demo/dental/services/#room" data-d-reveal>
+              <div class="d-service-media">
+                <img
+                  src="/assets/img/demo/dental/room.webp"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  alt="Clean white dental treatment room with tiled floor and adjustable blue chair"
+                />
+              </div>
+              <div class="d-service-body">
+                <h3 class="d-service-title">Everyday chamber visits</h3>
+                <p class="d-service-desc">
+                  Fillings, extractions, root canal care, and braces consultations in a calm setting.
+                </p>
+                <span class="d-service-more">Read details</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doctor section -->
+      <section class="d-section" id="doctor" aria-labelledby="doctor-title">
+        <div class="d-container d-doctor-grid" data-d-reveal>
+          <div class="d-doctor-portrait" role="img" aria-label="Neutral illustrated placeholder for doctor portrait">
+            <svg viewBox="0 0 240 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="240" height="300" fill="#E7F4F4" />
+              <circle cx="120" cy="112" r="46" fill="#B5D3D4" />
+              <path d="M40 300C40 236 74 196 120 196C166 196 200 236 200 300H40Z" fill="#0E7C7B" fill-opacity="0.24" />
+              <path d="M98 202L120 238L142 202" stroke="#0A6261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="116" y="250" width="8" height="24" rx="2" fill="#0A6261" fill-opacity="0.5" />
+              <rect x="108" y="258" width="24" height="8" rx="2" fill="#0A6261" fill-opacity="0.5" />
+            </svg>
+          </div>
+          <div>
+            <p class="d-kicker">Your dentist</p>
+            <h2 class="d-doctor-name" id="doctor-title">Dr. Your Name, BDS</h2>
+            <p class="d-doctor-bio">
+              Placeholder doctor profile. On a live chamber website, this section features your own photograph, verified qualifications, registration number if provided, and a short introduction for patients.
+            </p>
+            <div class="d-doctor-hours">
+              <div>
+                <strong>Chamber hours</strong>
+                <span>Saturday – Thursday, 4:00 PM – 9:00 PM</span>
+              </div>
+              <div>
+                <strong>Weekly closed day</strong>
+                <span>Friday closed</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Photo gallery -->
-      <section class="demo-section demo-section-tint" id="gallery">
-        <div class="container">
-          <p class="demo-label">Example gallery</p>
-          <h2 class="demo-h2">Chamber photos</h2>
-          <div class="demo-gallery" data-demo-reveal>
-            <div class="demo-photo-placeholder">Photo</div>
-            <div class="demo-photo-placeholder">Photo</div>
-            <div class="demo-photo-placeholder">Photo</div>
-            <div class="demo-photo-placeholder">Photo</div>
+      <section class="d-section d-section-tint" id="gallery" aria-labelledby="gallery-title">
+        <div class="d-container">
+          <p class="d-kicker">Inside the chamber</p>
+          <h2 class="d-h2" id="gallery-title">Photos</h2>
+          <p class="d-section-lead">
+            Sample photography showing how a real chamber presents its room, tools, and care.
+          </p>
+
+          <div class="d-gallery-grid" style="margin-top: 28px;">
+            <figure class="d-gallery-item" data-d-reveal>
+              <img
+                src="/assets/img/demo/dental/room.webp"
+                width="1200"
+                height="800"
+                loading="lazy"
+                alt="Dental chamber treatment chair and bright white tiled floor"
+              />
+              <figcaption>Main treatment room</figcaption>
+            </figure>
+            <figure class="d-gallery-item" data-d-reveal>
+              <img
+                src="/assets/img/demo/dental/tools.webp"
+                width="1200"
+                height="800"
+                loading="lazy"
+                alt="Close-up of clean stainless steel dental hand instruments"
+              />
+              <figcaption>Clean hand instruments</figcaption>
+            </figure>
+            <figure class="d-gallery-item" data-d-reveal>
+              <img
+                src="/assets/img/demo/dental/checkup.webp"
+                width="1200"
+                height="675"
+                loading="lazy"
+                alt="Dentist performing an ultrasonic checkup and cleaning"
+              />
+              <figcaption>Scaling and checkup</figcaption>
+            </figure>
+            <figure class="d-gallery-item" data-d-reveal>
+              <img
+                src="/assets/img/demo/dental/treatment.webp"
+                width="1200"
+                height="675"
+                loading="lazy"
+                alt="Patient receiving dental care with protective eyewear"
+              />
+              <figcaption>Clinical treatment</figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      <!-- Map & address -->
-      <section class="demo-section" id="location">
-        <div class="container demo-map-grid" data-demo-reveal>
-          <div class="demo-map-placeholder" role="img" aria-label="Map goes here (sample)">
-            <svg
-              class="demo-map-svg"
-              viewBox="0 0 640 400"
-              fill="none"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M0 100H640M0 200H640M0 300H640M140 0V400M320 0V400M500 0V400" stroke="#C8DCE0" stroke-width="2" />
-              <path d="M0 160L260 160L320 200L640 200" stroke="#FFFFFF" stroke-width="10" />
-              <path d="M320 0V400" stroke="#FFFFFF" stroke-width="8" />
-              <path d="M320 128C297 128 280 145 280 168C280 198 320 232 320 232C320 232 360 198 360 168C360 145 343 128 320 128Z" fill="#1FA3A0" />
-              <circle cx="320" cy="168" r="14" fill="#FFFFFF" />
+      <!-- Your first visit -->
+      <section class="d-section" id="first-visit" aria-labelledby="visit-title">
+        <div class="d-container">
+          <p class="d-kicker">What to expect</p>
+          <h2 class="d-h2" id="visit-title">Your first visit</h2>
+          <ol class="d-steps">
+            <li class="d-step" data-d-reveal>
+              <span class="d-step-num">01</span>
+              <h3>Call or message first</h3>
+              <p>
+                Contact the chamber during visiting hours to check when the dentist is available and ask any basic questions.
+              </p>
+            </li>
+            <li class="d-step" data-d-reveal>
+              <span class="d-step-num">02</span>
+              <h3>Gentle examination</h3>
+              <p>
+                Sit down for a calm checkup. We listen to your concern and explain what we see in clear, everyday words.
+              </p>
+            </li>
+            <li class="d-step" data-d-reveal>
+              <span class="d-step-num">03</span>
+              <h3>Clear next steps</h3>
+              <p>
+                Before any procedure starts, you hear what treatment is recommended and how to look after your teeth at home.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="d-section d-section-tint" id="faq" aria-labelledby="faq-title">
+        <div class="d-container">
+          <p class="d-kicker">FAQ</p>
+          <h2 class="d-h2" id="faq-title">Common questions</h2>
+
+          <div class="d-faq-list" data-d-reveal>
+            <details class="d-faq-item">
+              <summary>
+                <span>What are the chamber hours?</span>
+                <span class="d-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="d-faq-answer">
+                Sample hours are Saturday to Thursday, 4:00 PM to 9:00 PM (Asia/Dhaka time). The chamber is closed on Friday.
+              </p>
+            </details>
+
+            <details class="d-faq-item">
+              <summary>
+                <span>Can I book a serial online?</span>
+                <span class="d-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="d-faq-answer">
+                There is no online serial or payment form on this site. Please call or message on WhatsApp to confirm a suitable time.
+              </p>
+            </details>
+
+            <details class="d-faq-item">
+              <summary>
+                <span>What should I bring to my first visit?</span>
+                <span class="d-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="d-faq-answer">
+                If you have recent dental X-rays, prescriptions, or a list of regular medicines, bring them along so the dentist can review them.
+              </p>
+            </details>
+
+            <details class="d-faq-item">
+              <summary>
+                <span>How do I reach the chamber?</span>
+                <span class="d-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="d-faq-answer">
+                Use the location section below for directions, or send a WhatsApp message and we will share the exact pin.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location -->
+      <section class="d-section" id="location" aria-labelledby="location-title">
+        <div class="d-container d-location-grid" data-d-reveal>
+          <div class="d-map-card" role="img" aria-label="Simple drawn sample map marking Your chamber address here">
+            <svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="640" height="400" fill="#EAF2F2" />
+              <rect x="42" y="34" width="150" height="96" rx="10" fill="#DDEBEB" />
+              <rect x="438" y="246" width="160" height="114" rx="10" fill="#D9EAE0" />
+              <path d="M0 156H640" stroke="#FFFFFF" stroke-width="22" />
+              <path d="M0 288H640" stroke="#FFFFFF" stroke-width="14" />
+              <path d="M224 0V400" stroke="#FFFFFF" stroke-width="18" />
+              <path d="M412 0V400" stroke="#FFFFFF" stroke-width="12" />
+              <path d="M0 156H640" stroke="#D2E1E2" stroke-width="1.5" />
+              <path d="M224 0V400" stroke="#D2E1E2" stroke-width="1.5" />
+              <path d="M320 0V400" stroke="#FFFFFF" stroke-width="10" />
+              <circle cx="320" cy="156" r="24" fill="#0E7C7B" fill-opacity="0.16" />
+              <path
+                d="M320 96C299 96 282 113 282 134C282 162 320 198 320 198C320 198 358 162 358 134C358 113 341 96 320 96Z"
+                fill="#0E7C7B"
+              />
+              <circle cx="320" cy="134" r="13" fill="#FFFFFF" />
+              <rect x="208" y="214" width="224" height="38" rx="19" fill="#FFFFFF" stroke="#0B3338" stroke-width="1.5" />
+              <text
+                x="320"
+                y="238"
+                text-anchor="middle"
+                fill="#0B3338"
+                font-family="Manrope, system-ui, sans-serif"
+                font-size="14"
+                font-weight="700"
+              >Your chamber address here</text>
             </svg>
-            <span class="demo-map-tag">Map goes here (sample)</span>
           </div>
 
-          <div>
-            <p class="demo-label">Sample location</p>
-            <h2 class="demo-h2">Visit the chamber</h2>
-            <div class="demo-address-list">
-              <p><strong>Address:</strong> Sample Road, Sample City</p>
-              <p><strong>Phone:</strong> 01XXXXXXXXX</p>
-              <p><strong>Hours:</strong> Sat–Thu, 4:00 PM – 9:00 PM (example hours)</p>
+          <div class="d-location-details">
+            <div>
+              <p class="d-kicker">Location</p>
+              <h2 class="d-h2" id="location-title">Visit the chamber</h2>
             </div>
-            <div class="demo-btn-row">
-              <a class="demo-btn-wa" href="#" aria-disabled="true" data-sample-btn>WhatsApp</a>
-              <a class="demo-btn-call" href="#" aria-disabled="true" data-sample-btn>Call</a>
+
+            <dl class="d-info-list">
+              <div>
+                <dt>Address</dt>
+                <dd>Your chamber address here</dd>
+              </div>
+              <div>
+                <dt>Visiting hours</dt>
+                <dd>Sat–Thu, 4:00 PM – 9:00 PM (Friday closed)</dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd>01XXXXXXXXX</dd>
+              </div>
+            </dl>
+
+            <div class="d-btn-row">
+              <button class="d-btn d-btn-primary" type="button" data-sample-action>
+                Call chamber
+              </button>
+              <button class="d-btn d-btn-outline" type="button" data-sample-action>
+                WhatsApp
+              </button>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="demo-footer">
-      <div class="container">
-        <p><strong>SAMPLE — Locweb Studio demo. Not a real clinic.</strong></p>
+    <footer class="d-footer">
+      <div class="d-container d-footer-inner">
+        <p><strong>Sample Dental Chamber</strong> — SAMPLE: Locweb Studio demo. Not a real clinic.</p>
+        <div class="d-footer-links">
+          <a href="/demo/dental/services/">Services</a>
+          <a href="#doctor">Doctor</a>
+          <a href="#location">Location</a>
+        </div>
       </div>
     </footer>
 
-    <!-- Real Locweb Studio block OUTSIDE the sample frame -->
-    <aside class="studio-promo-band" aria-label="About Locweb Studio">
-      <div class="container studio-promo-inner">
+    <!-- Real Locweb Studio block clearly outside the sample chamber frame -->
+    <aside class="d-studio-band" aria-label="About Locweb Studio">
+      <div class="d-container d-studio-inner">
         <div>
           <svg
-            class="studio-promo-logo"
+            class="d-studio-logo"
             viewBox="56 56 840 208"
-            width="122"
-            height="30"
+            width="113"
+            height="28"
             role="img"
             aria-label="Locweb Studio"
             xmlns="http://www.w3.org/2000/svg"
@@ -218,7 +446,7 @@
               x="308"
               y="189"
               fill="#FFFFFF"
-              font-family="Manrope, 'Manrope Fallback', system-ui, sans-serif"
+              font-family="Manrope, system-ui, sans-serif"
               font-size="168"
               font-weight="700"
               letter-spacing="-0.03em"
@@ -227,33 +455,62 @@
               x="314"
               y="253"
               fill="#FFFFFF"
-              font-family="Manrope, 'Manrope Fallback', system-ui, sans-serif"
+              font-family="Manrope, system-ui, sans-serif"
               font-size="68"
               font-weight="500"
               letter-spacing="0.06em"
             >studio</text>
           </svg>
-          <h2 class="studio-promo-heading">Want a site like this for your chamber?</h2>
+          <h2 class="d-studio-title">Want a site like this for your chamber?</h2>
         </div>
-
-        <div class="studio-promo-actions">
+        <div class="d-studio-actions">
           <a
-            class="btn btn-primary btn-wa-primary"
-            href="https://wa.me/8801933048675"
+            class="d-studio-btn"
+            href="https://wa.me/8801933048675?text=I%20want%20a%20website%20like%20your%20dental%20sample"
             target="_blank"
             rel="noopener noreferrer"
           >
             Message us on WhatsApp
           </a>
-          <a class="btn-link-light" href="/">Back to Locweb Studio</a>
+          <a class="d-studio-back" href="/">Back to Locweb Studio</a>
         </div>
       </div>
     </aside>
 
-    <div class="demo-toast" id="demo-toast" role="status" aria-live="polite"></div>
+    <!-- Sticky Call & WhatsApp bar on phones -->
+    <div class="d-mobile-bar" role="region" aria-label="Quick contact">
+      <button class="d-btn d-btn-primary" type="button" data-sample-action>Call</button>
+      <button class="d-btn d-btn-outline" type="button" data-sample-action>WhatsApp</button>
+    </div>
 
-    <script src="/assets/js/vendor/gsap.min.js" defer></script>
-    <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
+    <!-- Accessible sample dialog -->
+    <dialog
+      class="d-dialog"
+      id="sample-dialog"
+      aria-labelledby="sample-dialog-title"
+      aria-describedby="sample-dialog-desc"
+    >
+      <h2 class="d-dialog-title" id="sample-dialog-title">
+        This is a sample. Want a site like this for your chamber?
+      </h2>
+      <p class="d-dialog-copy" id="sample-dialog-desc">
+        On a live chamber website, these buttons dial your phone number or open your own WhatsApp chat directly.
+      </p>
+      <div class="d-dialog-actions">
+        <a
+          class="d-btn d-btn-primary d-dialog-wa"
+          href="https://wa.me/8801933048675?text=I%20want%20a%20website%20like%20your%20dental%20sample"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Message on WhatsApp
+        </a>
+        <button class="d-btn d-btn-outline" id="sample-dialog-close" type="button">
+          Close
+        </button>
+      </div>
+    </dialog>
+
     <script src="/assets/js/demo-dental.js" defer></script>
   </body>
 </html>

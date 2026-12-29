@@ -12,11 +12,13 @@ Static portfolio website for Locweb Studio. Plain HTML, CSS, and vanilla JavaScr
 
 - `index.html`: main single-page studio site (`#top`, `#work`, `#benefits`, `#packages`, `#process`, `#about`, `#faq`, `#contact`)
 - `404.html`: branded not-found page (`noindex,nofollow`)
-- `demo/dental/index.html`: unmistakable sample dental chamber demo (`noindex,nofollow`)
+- `demo/dental/index.html`: redesigned sample dental chamber demo (`noindex,nofollow`)
+- `demo/dental/services/index.html`: sample dental chamber services detail page (`noindex,nofollow`)
 - `favicon.svg`: exact `locweb-icon.svg` copy with white background tile
 - `assets/css/`: `tokens.css`, `base.css`, `layout.css`, `components.css`, `motion.css`, `demo-dental.css`
 - `assets/js/`: `config.js`, `main.js`, `intro.js`, `reveal.js`, `work.js`, `journey.js`, `interactions.js`, `demo-dental.js`
 - `assets/img/source/`: original icon SVG and supplied PNG preview references (excluded from `dist/`)
+- `assets/img/demo/dental/`: local WebP demo photos (`hero.webp`, `room.webp`, `checkup.webp`, `treatment.webp`, `tools.webp`, each under 150 KB)
 - `assets/img/work/`: compressed WebP work screenshots (`dental.webp`, `deposit.webp`, `lifeline.webp`)
 - `assets/img/`: `hero.webp`, `hero-mobile.webp`, derived transparent and reversed SVGs, `mapgrid.svg`, `og-image.png`, `favicon-32.png`, `apple-touch-icon.png`
 - `assets/tools/`: `build-site.mjs`, `make-logos.mjs`, `verify-logos.mjs`, `qa-checks.mjs` (excluded from `dist/`)
@@ -25,6 +27,10 @@ Static portfolio website for Locweb Studio. Plain HTML, CSS, and vanilla JavaScr
 ## Credits
 
 - Hero background photography: Photo by Rejaul Karim on Unsplash.
+- Sample dental chamber photography (`assets/img/demo/dental/`):
+  - `hero.webp`, `room.webp`, `tools.webp`: Photo by Ozkan Guner on Unsplash.
+  - `checkup.webp`: Photo by Shedrack Salami on Unsplash.
+  - `treatment.webp`: Photo by Erfan Amiri on Unsplash.
 
 ## How to Edit
 
