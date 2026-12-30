@@ -90,7 +90,12 @@ var CHAMBER_CONFIG = {
     try {
       var st = computeChamberStatus(new Date(), isBn);
       badges.forEach(function (badge) {
-        badge.textContent = st.label;
+        var labelEl = badge.querySelector('[data-open-label]');
+        if (labelEl) {
+          labelEl.textContent = st.label;
+        } else {
+          badge.textContent = st.label;
+        }
         badge.classList.toggle('is-open', st.isOpen);
         badge.classList.toggle('is-closed', !st.isOpen);
       });
@@ -169,17 +174,61 @@ var CHAMBER_CONFIG = {
     });
   }
 
-  /* 4. Accessible mobile hamburger menu (< 820px) */
+  var prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+  /* 4. Accessible mobile hamburger menu (< 820px) with slide/fade transition */
   var menuBtn = document.querySelector('[data-menu-toggle]');
   var menuPanel = document.getElementById('mobile-menu');
+  var menuCloseTimer = 0;
+  var menuOpenRaf = 0;
+
+  function clearMenuTimers() {
+    if (menuCloseTimer) {
+      window.clearTimeout(menuCloseTimer);
+      menuCloseTimer = 0;
+    }
+    if (menuOpenRaf) {
+      window.cancelAnimationFrame(menuOpenRaf);
+      menuOpenRaf = 0;
+    }
+  }
+
+  function finishMenuClose() {
+    clearMenuTimers();
+    if (!menuPanel || !menuBtn) return;
+    if (menuBtn.getAttribute('aria-expanded') === 'false') {
+      menuPanel.setAttribute('hidden', '');
+    }
+  }
 
   function setMenuOpen(open, returnFocus) {
     if (!menuBtn || !menuPanel) return;
+    clearMenuTimers();
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
     if (open) {
       menuPanel.removeAttribute('hidden');
+      if (prefersReduced) {
+        menuPanel.classList.add('is-open');
+      } else {
+        menuPanel.classList.remove('is-open');
+        void menuPanel.offsetWidth;
+        menuOpenRaf = window.requestAnimationFrame(function () {
+          menuOpenRaf = 0;
+          if (menuBtn.getAttribute('aria-expanded') === 'true') {
+            menuPanel.classList.add('is-open');
+          }
+        });
+      }
     } else {
-      menuPanel.setAttribute('hidden', '');
+      menuPanel.classList.remove('is-open');
+      if (prefersReduced || menuPanel.hasAttribute('hidden')) {
+        menuPanel.setAttribute('hidden', '');
+      } else {
+        menuCloseTimer = window.setTimeout(finishMenuClose, 300);
+      }
       if (returnFocus && typeof menuBtn.focus === 'function') {
         menuBtn.focus();
       }
@@ -187,6 +236,12 @@ var CHAMBER_CONFIG = {
   }
 
   if (menuBtn && menuPanel) {
+    menuPanel.addEventListener('transitionend', function (e) {
+      if (e.target === menuPanel && e.propertyName === 'opacity') {
+        finishMenuClose();
+      }
+    });
+
     menuBtn.addEventListener('click', function () {
       var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
       setMenuOpen(!expanded, false);
@@ -218,9 +273,156 @@ var CHAMBER_CONFIG = {
     });
   }
 
-  /* 5. Subtle IntersectionObserver reveal (skipped with reduced motion) */
-  var prefersReduced =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 5. Native <details>/<summary> FAQ accordion (WAAPI height, rapid-click safe) */
+  var faqItems = document.querySelectorAll('.d-faq-item');
+  if (faqItems.length && !prefersReduced && typeof Element.prototype.animate === 'function') {
+    faqItems.forEach(function (details) {
+      var summary = details.querySelector('summary');
+      var answer = details.querySelector('.d-faq-answer');
+      if (!summary || !answer) return;
+
+      var activeAnim = null;
+      var targetOpen = details.open;
+
+      function cleanupInline() {
+        details.style.height = '';
+        details.style.overflow = '';
+        details.classList.remove('is-closing');
+      }
+
+      function animateTo(openState) {
+        targetOpen = openState;
+        var currentHeight = details.getBoundingClientRect().height;
+
+        if (activeAnim) {
+          activeAnim.cancel();
+          activeAnim = null;
+        }
+
+        var borderHeight = details.offsetHeight - details.clientHeight;
+        details.style.overflow = 'hidden';
+
+        if (openState) {
+          details.classList.remove('is-closing');
+          details.open = true;
+          details.style.height = '';
+          var expandedHeight = details.offsetHeight;
+          details.style.height = currentHeight + 'px';
+
+          var openAnim = details.animate(
+            { height: [currentHeight + 'px', expandedHeight + 'px'] },
+            { duration: 300, easing: EASE }
+          );
+          activeAnim = openAnim;
+
+          openAnim.onfinish = function () {
+            if (activeAnim !== openAnim) return;
+            activeAnim = null;
+            details.open = true;
+            cleanupInline();
+          };
+          openAnim.oncancel = function () {
+            if (activeAnim === openAnim) activeAnim = null;
+          };
+        } else {
+          details.open = true;
+          details.classList.add('is-closing');
+          var collapsedHeight = summary.offsetHeight + borderHeight;
+          details.style.height = currentHeight + 'px';
+
+          var closeAnim = details.animate(
+            { height: [currentHeight + 'px', collapsedHeight + 'px'] },
+            { duration: 300, easing: EASE }
+          );
+          activeAnim = closeAnim;
+
+          closeAnim.onfinish = function () {
+            if (activeAnim !== closeAnim) return;
+            activeAnim = null;
+            details.open = false;
+            cleanupInline();
+          };
+          closeAnim.oncancel = function () {
+            if (activeAnim === closeAnim) activeAnim = null;
+          };
+        }
+      }
+
+      summary.addEventListener('click', function (e) {
+        e.preventDefault();
+        animateTo(!targetOpen);
+      });
+    });
+  }
+
+  /* 6. Reusable number count-up helper ([data-count-to], EN/BN digits) */
+  var BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  function formatCountValue(num, suffix) {
+    var str = String(num);
+    if (isBn) {
+      str = str.replace(/\d/g, function (d) {
+        return BN_DIGITS[Number(d)];
+      });
+    }
+    return str + (suffix || '');
+  }
+
+  function runCountUp(el) {
+    if (el.getAttribute('data-counted') === 'true') return;
+    el.setAttribute('data-counted', 'true');
+    var target = parseInt(el.getAttribute('data-count-to'), 10);
+    if (isNaN(target) || target < 0) return;
+    var suffix = el.getAttribute('data-count-suffix') || '';
+
+    if (prefersReduced || typeof window.requestAnimationFrame !== 'function') {
+      el.textContent = formatCountValue(target, suffix);
+      return;
+    }
+
+    var duration = 900;
+    var startTime = 0;
+
+    function tick(now) {
+      if (!startTime) startTime = now;
+      var elapsed = now - startTime;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.round(target * eased);
+      el.textContent = formatCountValue(current, suffix);
+      if (progress < 1) {
+        window.requestAnimationFrame(tick);
+      } else {
+        el.textContent = formatCountValue(target, suffix);
+      }
+    }
+
+    el.textContent = formatCountValue(0, suffix);
+    window.requestAnimationFrame(tick);
+  }
+
+  var counters = document.querySelectorAll('[data-count-to]');
+  if (counters.length) {
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      counters.forEach(runCountUp);
+    } else {
+      var countObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              runCountUp(entry.target);
+              countObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      counters.forEach(function (el) {
+        countObserver.observe(el);
+      });
+    }
+  }
+
+  /* 7. Subtle IntersectionObserver reveal (skipped with reduced motion) */
   var items = document.querySelectorAll('[data-d-reveal]');
 
   if (prefersReduced || !('IntersectionObserver' in window) || !items.length) {
