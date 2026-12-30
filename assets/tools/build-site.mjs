@@ -64,6 +64,8 @@ const REQUIRED_DIST = [
   '_headers',
   'demo/dental/index.html',
   'demo/dental/services/index.html',
+  'demo/dental/bn/index.html',
+  'demo/dental/bn/services/index.html',
   'assets/img/demo/dental/hero.webp',
   'assets/img/demo/dental/room.webp',
   'assets/img/demo/dental/checkup.webp',

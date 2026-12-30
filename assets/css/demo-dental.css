@@ -171,6 +171,25 @@ article[id] {
   padding: 8px 16px;
 }
 
+/* Static holiday / closure notice bar under header (not sticky, not dismissible) */
+.d-notice {
+  background-color: var(--d-soft);
+  border-bottom: 1px solid var(--d-border);
+  color: var(--d-deep);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding-block: 10px;
+}
+
+.d-notice[hidden] {
+  display: none;
+}
+
+.d-notice p {
+  text-wrap: pretty;
+}
+
 /* Header */
 .d-header {
   position: relative;
@@ -350,6 +369,10 @@ html[lang='bn'] .d-brand {
 
 .d-menu-btn:hover {
   background-color: var(--d-tint);
+}
+
+.d-menu-btn svg[hidden] {
+  display: none;
 }
 
 @media (min-width: 820px) {
@@ -808,10 +831,10 @@ html[lang='bn'] .d-h2 {
 .d-services-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 12px;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 641px) {
   .d-services-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
@@ -835,6 +858,44 @@ html[lang='bn'] .d-h2 {
   border-radius: var(--d-radius);
   text-decoration: none;
   box-shadow: 0 0 0 rgba(11, 51, 56, 0);
+}
+
+@media (max-width: 640px) {
+  .d-service-card {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 14px 16px;
+    min-height: 84px;
+  }
+
+  .d-service-card .d-service-icon {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .d-service-card .d-service-title {
+    margin-top: 0;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .d-service-card .d-service-desc {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  html[lang='bn'] .d-service-card .d-service-desc {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .d-service-card .d-service-more {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -922,19 +983,11 @@ html[lang='bn'] .d-service-desc {
   color: var(--d-teal-dark);
 }
 
-/* Hygiene & safety section */
+/* Hygiene & safety section (full-width header + 4-col desktop grid) */
 .d-hygiene-grid {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 24px;
-  align-items: start;
-}
-
-@media (min-width: 900px) {
-  .d-hygiene-grid {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 48px;
-  }
 }
 
 .d-hygiene-list {
@@ -946,7 +999,14 @@ html[lang='bn'] .d-service-desc {
 @media (min-width: 640px) {
   .d-hygiene-list {
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px 24px;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .d-hygiene-list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
   }
 }
 
@@ -1237,6 +1297,27 @@ html[lang='bn'] .d-serial-step p {
   font-variant-numeric: tabular-nums;
 }
 
+.d-verify-note {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--d-muted);
+}
+
+.d-inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--d-teal-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.d-inline-link:hover {
+  color: var(--d-deep);
+}
+
 /* Gallery (4 unique interior/procedure photos; hero is the 5th) */
 .d-gallery-grid {
   display: grid;
@@ -1439,6 +1520,24 @@ html[lang='bn'] .d-serial-step p {
   display: block;
 }
 
+.d-map-chip {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 28px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: var(--d-bg);
+  border: 1.5px solid var(--d-deep);
+  color: var(--d-deep);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(11, 51, 56, 0.12);
+}
+
 .d-location-details {
   display: flex;
   flex-direction: column;
@@ -1615,6 +1714,64 @@ html[lang='bn'] .d-page-h1 {
   color: var(--d-deep);
 }
 
+/* After your visit (services page only) */
+.d-after-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .d-after-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.d-after-card {
+  padding: 22px 20px;
+  background-color: var(--d-tint);
+  border: 1px solid var(--d-border);
+  border-radius: var(--d-radius);
+}
+
+.d-after-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--d-deep);
+}
+
+.d-after-card ul {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--d-muted);
+}
+
+.d-after-card li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.d-after-card li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--d-teal-dark);
+  font-weight: 700;
+}
+
+.d-services-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
 /* Sample chamber footer */
 .d-footer {
   background-color: var(--d-tint);
@@ -1637,6 +1794,18 @@ html[lang='bn'] .d-page-h1 {
     align-items: center;
     justify-content: space-between;
   }
+}
+
+.d-footer-notes {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--d-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--d-muted);
 }
 
 .d-footer-links {
@@ -1820,7 +1989,7 @@ html[lang='bn'] .d-studio-title {
     transition-delay: 0ms;
   }
 
-  @media (min-width: 600px) and (max-width: 1023px) {
+  @media (min-width: 641px) and (max-width: 1023px) {
     .d-reveal-ready .d-services-grid .d-service-card:nth-child(2n) {
       transition-delay: 60ms;
     }

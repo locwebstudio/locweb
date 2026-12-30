@@ -17,6 +17,15 @@ var CHAMBER_CONFIG = {
   whatsappMessageBn: 'আসসালামু আলাইকুম, আমি ডেন্টাল চেম্বারে সিরিয়াল নিতে চাই।',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Your+chamber+address',
   facebookUrl: 'https://www.facebook.com/your-chamber-page',
+  googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Your+chamber+address+reviews',
+  /* Closure / holiday notice bar under header.
+   * Real chambers use this for Eid, holidays, and doctor absence.
+   * Set enabled: false to hide the notice bar completely. */
+  notice: {
+    enabled: true,
+    textEn: 'Sample notice: the chamber will be closed on ___ for the holiday. Back on ___.',
+    textBn: 'নমুনা বিজ্ঞপ্তি: ছুটির কারণে ___ তারিখে চেম্বার বন্ধ থাকবে। ___ তারিখে পুনরায় খোলা হবে।',
+  },
   hours: {
     timezone: 'Asia/Dhaka',
     closedDays: ['Fri'],
@@ -121,7 +130,21 @@ var CHAMBER_CONFIG = {
     if (kind === 'whatsapp') link.setAttribute('href', waHref);
     if (kind === 'maps') link.setAttribute('href', CHAMBER_CONFIG.mapsUrl);
     if (kind === 'facebook') link.setAttribute('href', CHAMBER_CONFIG.facebookUrl);
+    if (kind === 'google') link.setAttribute('href', CHAMBER_CONFIG.googleReviewsUrl);
   });
+
+  /* Apply closure notice bar configuration (hidden if enabled === false) */
+  var noticeBar = document.querySelector('[data-chamber-notice]');
+  if (noticeBar) {
+    if (CHAMBER_CONFIG.notice && CHAMBER_CONFIG.notice.enabled) {
+      var noticeText = noticeBar.querySelector('[data-chamber-notice-text]');
+      var msg = isBn ? CHAMBER_CONFIG.notice.textBn : CHAMBER_CONFIG.notice.textEn;
+      if (noticeText && msg) noticeText.textContent = msg;
+      noticeBar.removeAttribute('hidden');
+    } else {
+      noticeBar.setAttribute('hidden', '');
+    }
+  }
 
   /* 3. Accessible sample dialog (active ONLY while CHAMBER_CONFIG.DEMO_MODE === true) */
   var dialog = document.getElementById('sample-dialog');
@@ -203,10 +226,22 @@ var CHAMBER_CONFIG = {
     }
   }
 
+  function updateMenuButtonUi(open) {
+    if (!menuBtn) return;
+    var labelOpen = menuBtn.getAttribute('data-label-open') || (isBn ? 'মেনু খুলুন' : 'Open menu');
+    var labelClose = menuBtn.getAttribute('data-label-close') || (isBn ? 'মেনু বন্ধ করুন' : 'Close menu');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? labelClose : labelOpen);
+    var iconOpen = menuBtn.querySelector('[data-icon-open]');
+    var iconClose = menuBtn.querySelector('[data-icon-close]');
+    if (iconOpen) iconOpen.toggleAttribute('hidden', open);
+    if (iconClose) iconClose.toggleAttribute('hidden', !open);
+  }
+
   function setMenuOpen(open, returnFocus) {
     if (!menuBtn || !menuPanel) return;
     clearMenuTimers();
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    updateMenuButtonUi(open);
 
     if (open) {
       menuPanel.removeAttribute('hidden');

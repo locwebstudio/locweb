@@ -94,24 +94,35 @@ The script removes white backgrounds and metadata blocks, keeps exact path and c
 
 ## Dental Chamber Demo (`/demo/dental/`)
 
-The dental demo is a self-contained static sub-site in English and Bangla (`hreflang` linked, sharing `assets/css/demo-dental.css` and `assets/js/demo-dental.js`).
+The dental demo is a self-contained static sub-site across four pages sharing `assets/css/demo-dental.css` and `assets/js/demo-dental.js`:
+
+- `/demo/dental/` (English home)
+- `/demo/dental/services/` (English 8-service details and after-visit guidance)
+- `/demo/dental/bn/` (Bangla home)
+- `/demo/dental/bn/services/` (Bangla 8-service details and after-visit guidance)
+
+All four pages are listed in `REQUIRED_DIST` inside `assets/tools/build-site.mjs` so production builds verify every demo route is present.
 
 ### Single config & `DEMO_MODE`
 
-All contact links, WhatsApp messages, Google Maps directions, Facebook URL, and `Asia/Dhaka` visiting hours live in `CHAMBER_CONFIG` at the top of `assets/js/demo-dental.js`:
+All contact links, WhatsApp messages, Google Maps directions, Google reviews, Facebook URL, optional closure notice, and `Asia/Dhaka` visiting hours live in `CHAMBER_CONFIG` at the top of `assets/js/demo-dental.js`:
 
-- While `DEMO_MODE: true`, clicking Call, WhatsApp, Get directions, or Facebook intercepts navigation and opens `#sample-dialog`.
-- Set `DEMO_MODE: false` after replacing placeholders to make every `tel:`, `wa.me`, Maps, and Facebook anchor work natively with no other code changes.
+- While `DEMO_MODE: true`, clicking Call, WhatsApp, Get directions, Facebook, or Google reviews (`data-demo-link="google"`) intercepts navigation and opens `#sample-dialog`.
+- Set `DEMO_MODE: false` after replacing placeholders to make every `tel:`, `wa.me`, Maps, Facebook, and `googleReviewsUrl` anchor work natively with no other code changes.
+- **Closure / holiday notice (`CHAMBER_CONFIG.notice`):** Set `enabled: true` and edit `textEn` / `textBn` for Eid, public holidays, or temporary doctor absence. Set `enabled: false` to hide the notice bar cleanly without changing HTML.
 
 ### Handing the demo to a real clinic
 
-1. Replace all placeholder details (`01XXXXXXXXX`, `৳ XXX`, `Dr. Your Name`, `A-XXXXX`, `Your chamber address here`, `Near ___, ___ Road`) across all four HTML files and inside `CHAMBER_CONFIG` in `assets/js/demo-dental.js`.
-2. Replace the 5 stock photos in `assets/img/demo/dental/` and the doctor illustration placeholder with real, consented clinic photos.
-3. Add verified patient reviews or links to the clinic’s real Google/Facebook page in `#reviews`.
-4. Remove the `SAMPLE: Locweb Studio demo. Not a real clinic.` banner, `<aside class="d-studio-band">`, `<dialog id="sample-dialog">`, and `noindex,nofollow`, then uncomment the `Dentist` JSON-LD template in `<head>`.
-5. Set `DEMO_MODE: false` in `assets/js/demo-dental.js`.
-6. **CSP note for Bangla font (`Hind Siliguri`):** The root `_headers` file currently sets `style-src 'self' 'unsafe-inline'; font-src 'self'`, which blocks `fonts.googleapis.com` / `fonts.gstatic.com` in production Cloudflare Workers. Either allow those origins for `/demo/dental/*` in `_headers` or self-host `Hind Siliguri` under `assets/fonts/`.
-7. **QA script note:** The existing `assets/tools/qa-checks.mjs` checks for zero Bengali characters and zero `৳` symbols across the repo, so it will intentionally flag `/demo/dental/` once the Bangla pages and `৳ XXX` fee placeholders are present.
+1. Replace all placeholder details (`01XXXXXXXXX`, `৳ XXX`, `Dr. Your Name`, `A-XXXXX`, `Your chamber address here`, `Near ___, ___ Road`, languages spoken, chamber team, and serial policy) across all four HTML files and inside `CHAMBER_CONFIG` in `assets/js/demo-dental.js`.
+2. Update the practical location rows (building & floor, lift availability, parking nearby, elderly / wheelchair access) and confirm whether X-rays are done on site or referred.
+3. Replace the sample `After your visit` notes on `/demo/dental/services/` and `/demo/dental/bn/services/` with the dentist’s own written aftercare instructions, and update the WhatsApp privacy note in the footer.
+4. Confirm and link the dentist’s BMDC registration number (the demo includes an outbound verification link to `https://www.bmdc.org.bd`).
+5. Replace the 5 stock photos in `assets/img/demo/dental/` and the doctor illustration placeholder with real, consented clinic photos.
+6. Add verified patient reviews or real links to the clinic’s Google reviews (`CHAMBER_CONFIG.googleReviewsUrl`) and Facebook page in `#reviews`.
+7. Remove the `SAMPLE: Locweb Studio demo. Not a real clinic.` banner, `<aside class="d-studio-band">`, `<dialog id="sample-dialog">`, and `noindex,nofollow`, then uncomment the `Dentist` JSON-LD template in `<head>` and update the canonical/`hreflang`/`og:url` domain.
+8. Set `DEMO_MODE: false` (and update or disable `CHAMBER_CONFIG.notice`) in `assets/js/demo-dental.js`.
+9. **CSP note for Bangla font (`Hind Siliguri`):** The root `_headers` file currently sets `style-src 'self' 'unsafe-inline'; font-src 'self'`, which blocks `fonts.googleapis.com` / `fonts.gstatic.com` in production Cloudflare Workers. Either allow those origins for `/demo/dental/*` in `_headers` or self-host `Hind Siliguri` under `assets/fonts/`.
+10. **QA script note:** The existing `assets/tools/qa-checks.mjs` checks for zero Bengali characters and zero `৳` symbols across the repo, so it will intentionally flag `/demo/dental/` once the Bangla pages and `৳ XXX` fee placeholders are present.
 
 ## Owner Must Confirm
 
